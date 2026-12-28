@@ -1,14 +1,18 @@
 // The repository includes the verified Blood release binary and immutable SDK archives.
+import { preview } from './social.js'
 import { mkdir, copyFile, readFile, writeFile, readdir } from 'node:fs/promises'
 
 for (const dir of ['dist', 'dist/editor', 'dist/docs']) await mkdir(dir, { recursive: true })
 for (const file of await readdir('public')) {
-  if (file !== 'index.html' && file !== 'inter.woff2') await copyFile('public/' + file, 'dist/' + file)
+  if (file === 'index.html' || file === 'inter.woff2') continue
+  if (file.endsWith('.html')) {
+    await writeFile('dist/' + file, preview(file, await readFile('public/' + file, 'utf8')))
+  } else await copyFile('public/' + file, 'dist/' + file)
 }
 for (const file of await readdir('releases')) {
   if (/^hemangion-[0-9.]+\.tgz$/.test(file)) await copyFile('releases/' + file, 'dist/' + file)
 }
-const editor = await readFile('public/index.html', 'utf8')
+const editor = preview('index.html', await readFile('public/index.html', 'utf8'))
 await writeFile('dist/editor/index.html', editor.replace('href="/hemangion.html"', 'href="/"'))
 await copyFile('dist/docs.html', 'dist/docs/index.html')
 await copyFile('dist/hemangion.html', 'dist/index.html')

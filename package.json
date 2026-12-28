@@ -14,7 +14,8 @@
     "profile:brain": "npm run build && node bench/brain.js",
     "profile": "npm run build && node bench/interaction.js --studio && node bench/interaction.js --effects && node bench/design.js",
     "site": "node scripts/website.js",
-    "design:check": "npm exec --offline -- anarki-design check public/index.html public/hemangion.html public/mark.svg public/style.css public/demo.css public/flow.js src website scripts/website.js public/ui.css public/forms.css public/product.css public/ui.js public/docs.html public/docs.js public/templates.css scripts/publish.js scripts/package.js",
+    "design:check": "npm exec --offline -- anarki-design check public/index.html public/hemangion.html public/mark.svg public/style.css public/demo.css public/flow.js src website scripts/website.js public/ui.css public/forms.css public/product.css public/ui.js public/docs.html public/docs.js public/templates.css scripts/publish.js scripts/package.js scripts/social.js scripts/serve.js scripts/share.js",
+    "share": "npm run bundle && node scripts/share.js",
     "package": "npm run bundle && node scripts/package.js",
     "release:site": "npm run bundle && npm run design:check && node scripts/publish.js",
     "check-install": "node scripts/check-install.js"

@@ -1,3 +1,4 @@
+import { preview } from './social.js'
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
@@ -10,6 +11,7 @@ export function serve(port = 5173, benchmark = false) {
     '.woff2': 'font/woff2',
     '.wasm': 'application/wasm',
     '.svg': 'image/svg+xml',
+    '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.webm': 'video/webm',
     '.txt': 'text/plain',
@@ -26,7 +28,8 @@ export function serve(port = 5173, benchmark = false) {
       benchmark && file.startsWith('upstream.') ? 'bench' : file.endsWith('.tgz') ? 'releases' : 'public'
     try {
       if (!/^[a-zA-Z0-9._-]+$/.test(file) || !types[extname(file)]) throw Error()
-      const data = await readFile(new URL('../' + folder + '/' + file, import.meta.url))
+      const bytes = await readFile(new URL('../' + folder + '/' + file, import.meta.url))
+      const data = file.endsWith('.html') && folder === 'public' ? Buffer.from(preview(file, bytes.toString())) : bytes
       const media = /\.(jpg|webm)$/.test(file)
       const headers = {
         'content-type': types[extname(file)],

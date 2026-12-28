@@ -21,6 +21,7 @@ const types = {
   woff2: 'font/woff2',
   wasm: 'application/wasm',
   svg: 'image/svg+xml',
+  png: 'image/png',
   tgz: 'application/octet-stream',
 }
 const server = createServer(async (req, res) => {
@@ -42,6 +43,35 @@ const local = 'http://127.0.0.1:' + server.address().port
 const origin = live ? 'https://hemangion.dev' : local
 const browser = await chromium.launch()
 try {
+  // Preview crawlers read the initial HTML without running the site JavaScript.
+  const image = '/hemangion-share.png'
+  const expected = await readFile('public' + image)
+  for (const userAgent of ['Twitterbot/1.0', 'Slackbot-LinkExpanding 1.0', 'facebookexternalhit/1.1']) {
+    const crawler = await browser.newPage({ javaScriptEnabled: false, userAgent })
+    for (const route of ['/', '/docs/', '/editor/']) {
+      const response = await crawler.goto(origin + route, { waitUntil: 'domcontentloaded' })
+      assert.equal(response.status(), 200)
+      const meta = (key) => crawler.locator(`meta[property="${key}"],meta[name="${key}"]`).getAttribute('content')
+      assert.equal(await meta('og:url'), 'https://hemangion.dev' + route)
+      assert.equal(await meta('twitter:card'), 'summary_large_image')
+      assert.equal(await meta('og:image:width'), '1200')
+      assert.equal(await meta('og:image:height'), '630')
+      for (const key of ['og', 'twitter']) {
+        assert.ok(await meta(key + ':title'))
+        assert.ok(await meta(key + ':description'))
+        assert.ok(await meta(key + ':image:alt'))
+        assert.equal(await meta(key + ':image'), 'https://hemangion.dev' + image)
+      }
+    }
+    const png = await crawler.request.get(origin + image)
+    assert.equal(png.status(), 200)
+    assert.match(png.headers()['content-type'], /^image\/png/)
+    assert.ok((await png.body()).equals(expected), 'Unexpected preview for ' + userAgent)
+    await crawler.close()
+  }
+  assert.equal(expected.readUInt32BE(16), 1200)
+  assert.equal(expected.readUInt32BE(20), 630)
+  console.log('Verified 1200 × 630 preview for home, docs and editor with three crawler user agents')
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
@@ -55,6 +85,9 @@ try {
   await visit(origin + '/')
   await page.locator('#stage canvas').first().waitFor()
   await page.frameLocator('#plot iframe').locator('.node').first().waitFor()
+  await page.getByRole('link', { name: 'Install via npm' }).click()
+  assert.equal(page.url(), origin + '/docs/#quickstart')
+  assert.equal(await page.locator('a[download]').getAttribute('href'), '/' + archive)
   await visit(origin + '/editor/')
   await page.locator('.node').first().waitFor()
   await visit(origin + '/docs/')
@@ -82,6 +115,8 @@ try {
     { cwd },
   )
   await writeFile(path.join(cwd, 'example.js'), sample)
+  const pkg = JSON.parse(await readFile(path.join(editor, '../package.json'), 'utf8'))
+  assert.equal(pkg.name + '-' + pkg.version + '.tgz', archive)
   assert.equal((await run(process.execPath, ['example.js'], { cwd })).stdout.trim(), 'ask → search → reply')
   await writeFile(path.join(cwd, 'example.js'), sample + '\n' + embed)
   await writeFile(path.join(cwd, 'index.html'), '<script type="module" src="./app.js"></script>')

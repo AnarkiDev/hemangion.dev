@@ -28,11 +28,15 @@ console.log(flow.order().map(({ node }) => node.id).join(' → '))
 flow.dispose()
 ```
 
-The versioned npm archive includes an ES module with embedded WebAssembly, TypeScript definitions, the standalone editor and optional React, Svelte and Vue bindings. See the [package guide](sdk/README.md) for embedding instructions.
+npm downloads the versioned archive directly from hemangion.dev. Import it as `hemangion`. Save the example as `flow.mjs` and run `node flow.mjs` to print `ask → search → reply`.
+
+The [package](https://hemangion.dev/hemangion-0.1.0.tgz) includes an ES module with embedded WebAssembly, TypeScript definitions, the standalone editor and optional React, Svelte and Vue bindings. See the [package guide](sdk/README.md) for embedding instructions.
 
 ## Release workflow
 
-Render builds the static site from main with `npm run release:site` and publishes `dist`. The build uses the checked-in WebAssembly binary. Recompile it with `npm run build` after changing the engine. Run `npm test` before publishing. For a new SDK release, bump the version in `sdk/package.json`, update the documented URLs and tests, then run `npm run package`. Keep previous archives intact for consumers with lockfiles.
+Run `npm run share` to regenerate the 1200 × 630 link preview from the homepage after changing the wordmark or brain.
+
+Render automatically builds the static site on pushes to `main` with `npm run release:site` and publishes `dist`. The build uses the checked-in WebAssembly binary. Recompile it with `npm run build` after changing the engine. Run `npm test` before publishing. For a new SDK release, bump the version in `sdk/package.json`, update the documented URLs and tests, then run `npm run package`. Keep previous archives intact for consumers with lockfiles.
 
 Run `npm run release:site && npm run check-install` to validate the production paths, archive bytes, npm install, Node example and embedded editor in a fresh project. Use `npm run check-install -- --live` after deployment.
 
