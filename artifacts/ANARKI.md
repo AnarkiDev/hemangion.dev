@@ -1,6 +1,6 @@
 # HEMANGION interface review
 
-The project uses the pinned **@anarkidev/design 0.6.0** review draft. The installation includes the [project skill](../.agents/skills/anarki-design/SKILL.md), [dependency](../package.json) and [lockfile](../package-lock.json). The kit contains no separate approval record. This review covers the local implementation.
+The project uses the pinned **@anarkidev/design 0.7.1** review draft. The installation includes the [project skill](../.agents/skills/anarki-design/SKILL.md), [dependency](../package.json) and [lockfile](../package-lock.json). The kit contains no separate approval record. This review covers the local implementation.
 
 ## Reference mapping
 
@@ -42,21 +42,39 @@ The [852 × 854 capture](brain-852.png) shows the neural mesh at the annotated v
 
 Run `npm run profile:brain` to reproduce the [animation profile](brain-profile.json). The larger canvas averaged 59.96 to 60.01 animation callbacks per second in the six signal and pan trials at 375, 852 and 1440 px. Each measurement samples 120 requestAnimationFrame intervals after ten warmup intervals in local headless Chromium at device scale 1. Pan sends one alternating arrow key event per frame. These timings describe browser callback cadence on this machine and do not measure display hardware or compare against xyflow.
 
+## Public identity
+
+The [identity sheet](identity-71.png) shows light and dark 16 and 32 pixel favicons, opaque touch and launcher icons, the circular mask and reduced previews. The [screen comparison](screens-71.png) shows the homepage, docs, light editor, settings and dark editor at 375, 768 and 1440 pixels from top to bottom. Full-size captures and metrics are linked above.
+
+The kit’s Icons & sharing reference supplies the composition and icon proportions. The [generator](../scripts/share.js) uses Hemangion’s existing split H, Archivo, the installed palette and the synthetic network on the public homepage. The square composition places the network below the title. No saved editor data is used. The visible mark fits within a radius of 36.4% of the maskable icon width, inside the 40% limit.
+
+| Canonical path | Wide artwork |
+| --- | --- |
+| [Home](https://hemangion.dev/) | [Flow engine](../public/hemangion-engine-v2.png) |
+| [Docs](https://hemangion.dev/docs/) | [SDK guide](../public/hemangion-docs-v2.png) |
+| [Editor](https://hemangion.dev/editor/) | [Flow editor](../public/hemangion-editor-v2.png) |
+
+[Square thumbnail](../public/hemangion-thumbnail-v2.png) · [Manifest](../public/manifest.json) · [Head generation](../scripts/social.js)
+
+The earlier share URL remains available. Run `npm run share` to regenerate the current artwork before building. Use new file names for changed artwork. The built alias pages share the canonical home or docs head. The distributed SDK keeps a relative icon and uses its consumer’s origin.
+
 ## Verification
 
 ```sh
-npm install https://anarki.dev/design/anarkidev-design-0.6.0.tgz
+npm install https://anarki.dev/design/anarkidev-design-0.7.1.tgz
 npm exec --offline -- anarki-design init
-npm exec --offline -- anarki-design check public/index.html public/hemangion.html public/mark.svg public/style.css public/demo.css public/flow.js src website scripts/website.js public/ui.css public/forms.css public/product.css public/ui.js public/docs.html public/docs.js public/templates.css scripts/publish.js scripts/package.js
+npm exec --offline -- anarki-design check public/index.html public/hemangion.html public/mark.svg public/style.css public/demo.css public/flow.js src website scripts/website.js public/ui.css public/forms.css public/product.css public/ui.js public/docs.html public/docs.js public/templates.css scripts/publish.js scripts/package.js scripts/social.js scripts/serve.js scripts/share.js public/favicon.svg public/manifest.json
 npm run build
+npm exec --offline -- anarki-design identity dist/index.html dist/hemangion.html dist/docs.html dist/docs/index.html dist/editor/index.html
+npm run check-install
 npm test
 (cd engine && blood test --engine native --release && blood check && blood lint)
 ```
 
-- The source checker passed for 26 authored files. Its own extension filter excludes SVG. The product mark is also inline in the checked HTML. All seven copied assets matched the package byte for byte.
+- The source checker passed for 29 authored files. All five built HTML files passed the identity checker. The source checker excludes SVG and JSON by extension. The installation tests verify the manifest, images and headers separately. The product mark is also inline in the checked HTML. All seven copied assets matched the package byte for byte.
 - Blood built the release WebAssembly module, passed all 13 tests in the normal and native runs, passed check and reported zero lint findings. All 9 Node tests and 59 Chromium tests passed.
 - Browser coverage includes Tab, Enter, arrows, Space, Escape, keyboard focus return, pointer hover, disabled and selected states, long names, reduced motion, scale and reset, touch panning, empty workflows, invalid imports, engine failure and retry, downloads, persisted themes, saved edits and React, Svelte and Vue embeds.
-- Local HTTP checks returned 200 for all three routes, the scripts, stylesheets, font, license and WebAssembly. Verification used Chromium. Safari and Firefox remain untested.
+- Local HTTP checks returned 200 for all three routes, the scripts, stylesheets, font, license and WebAssembly. Verification used Chromium. The crawler tests use X, Facebook and Slack user agents with JavaScript disabled. Native social app presentation, Safari and Firefox remain untested.
 
 ## Editor theme library
 

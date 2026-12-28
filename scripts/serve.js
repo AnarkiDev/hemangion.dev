@@ -12,6 +12,7 @@ export function serve(port = 5173, benchmark = false) {
     '.wasm': 'application/wasm',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.json': 'application/json',
     '.jpg': 'image/jpeg',
     '.webm': 'video/webm',
     '.txt': 'text/plain',

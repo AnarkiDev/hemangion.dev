@@ -13,3 +13,4 @@ blood build hemangion --emit cdylib --target wasm32-unknown-unknown --release -o
 cd ..
 npm run bundle
 npm run design:check
+npm run publish:html

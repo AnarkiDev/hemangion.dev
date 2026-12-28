@@ -20,7 +20,7 @@ For a pinned dependency, use the versioned package URL from the guide instead. I
   }
 }
 
-// Hemograph composition and reveal motion, ported from the installed 0.6.0 template.
+// Hemograph composition and reveal motion, ported from the installed 0.7.1 template.
 function fit() {
   const h = document.querySelector('h1')
   if (!h?.offsetWidth) return

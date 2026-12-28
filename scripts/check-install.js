@@ -1,3 +1,4 @@
+import { pages, origin as production, imagePath, imageAlt } from './social.js'
 import { chromium } from 'playwright'
 import { build } from 'esbuild'
 import { execFile } from 'node:child_process'
@@ -23,13 +24,17 @@ const types = {
   wasm: 'application/wasm',
   svg: 'image/svg+xml',
   png: 'image/png',
+  json: 'application/json',
   tgz: 'application/octet-stream',
 }
 const server = createServer(async (req, res) => {
   let file = new URL(req.url, 'http://localhost').pathname
   // Mirror the production Cloudflare redirect in the local release test.
-  if (file === '/' && ['GET', 'HEAD'].includes(req.method) &&
-      (req.headers['user-agent']?.startsWith('npm/') || req.headers['pacote-req-type'] === 'tarball')) {
+  if (
+    file === '/' &&
+    ['GET', 'HEAD'].includes(req.method) &&
+    (req.headers['user-agent']?.startsWith('npm/') || req.headers['pacote-req-type'] === 'tarball')
+  ) {
     return res.writeHead(302, { location: '/latest.tgz' }).end()
   }
   const root = file.startsWith('/flow/') ? editor : file.startsWith('/consumer/') ? cwd : 'dist'
@@ -46,60 +51,133 @@ const server = createServer(async (req, res) => {
 server.listen(0, '127.0.0.1')
 await once(server, 'listening')
 const local = 'http://127.0.0.1:' + server.address().port
-const origin = live ? 'https://hemangion.dev' : local
+const origin = live ? production : local
 const browser = await chromium.launch()
 // Hemangion and Hemogrid's CDN can losslessly recompress a PNG after the first request.
 async function samePreview(actual, expected) {
   if (actual.equals(expected)) return true
   const decoder = await browser.newPage()
   try {
-    return await decoder.evaluate(async (images) => {
-      const pixels = await Promise.all(images.map(async (base64) => {
-        const image = new Image()
-        image.src = 'data:image/png;base64,' + base64
-        await image.decode()
-        if (image.naturalWidth !== 1200 || image.naturalHeight !== 630) throw Error('Wrong preview size')
-        const context = new OffscreenCanvas(1200, 630).getContext('2d')
-        context.drawImage(image, 0, 0)
-        return context.getImageData(0, 0, 1200, 630).data
-      }))
-      return pixels[0].every((channel, index) => channel === pixels[1][index])
-    }, [actual, expected].map(bytes => bytes.toString('base64')))
+    return await decoder.evaluate(
+      async (images) => {
+        const pixels = await Promise.all(
+          images.map(async (base64) => {
+            const image = new Image()
+            image.src = 'data:image/png;base64,' + base64
+            await image.decode()
+            const { naturalWidth: width, naturalHeight: height } = image
+            const context = new OffscreenCanvas(width, height).getContext('2d')
+            context.drawImage(image, 0, 0)
+            return context.getImageData(0, 0, width, height).data
+          }),
+        )
+        return (
+          pixels[0].length === pixels[1].length &&
+          pixels[0].every((channel, index) => channel === pixels[1][index])
+        )
+      },
+      [actual, expected].map((bytes) => bytes.toString('base64')),
+    )
   } finally {
     await decoder.close()
   }
 }
+async function checkPNG(request, pathName, width, height = width) {
+  const png = await request.get(origin + pathName)
+  assert.equal(png.status(), 200, pathName)
+  assert.match(png.headers()['content-type'], /^image\/png/)
+  const actual = await png.body()
+  const expected = await readFile('public' + pathName)
+  assert.equal(actual.readUInt32BE(16), width)
+  assert.equal(actual.readUInt32BE(20), height)
+  assert.ok(await samePreview(actual, expected), 'Unexpected pixels for ' + pathName)
+}
+
+async function checkIcons(request) {
+  const manifest = await request.get(origin + '/manifest.json')
+  assert.equal(manifest.status(), 200)
+  assert.match(manifest.headers()['content-type'], /^application\/(manifest\+)?json/)
+  const data = await manifest.json()
+  assert.deepEqual(data, JSON.parse(await readFile('public/manifest.json', 'utf8')))
+  assert.equal(data.name, 'Hemangion')
+  assert.equal(data.start_url, '/')
+  assert.equal(data.scope, '/')
+  assert.equal(data.theme_color, data.background_color)
+  assert.deepEqual(
+    data.icons.map((i) => [i.sizes, i.purpose || 'any']),
+    [
+      ['192x192', 'any'],
+      ['512x512', 'any'],
+      ['512x512', 'maskable'],
+    ],
+  )
+  for (const icon of data.icons) {
+    const url = new URL(icon.src, manifest.url())
+    assert.equal(url.origin, origin)
+    assert.equal(icon.type, 'image/png')
+    await checkPNG(request, url.pathname, parseInt(icon.sizes))
+  }
+  const svg = await request.get(origin + '/favicon.svg')
+  assert.equal(svg.status(), 200)
+  assert.match(svg.headers()['content-type'], /^image\/svg\+xml/)
+  assert.equal(await svg.text(), await readFile('public/favicon.svg', 'utf8'))
+  await checkPNG(request, '/favicon-16.png', 16)
+  await checkPNG(request, '/favicon-32.png', 32)
+  await checkPNG(request, '/apple-touch-icon.png', 180)
+  await checkPNG(request, imagePath('thumbnail'), 1080)
+}
+
 try {
   // Preview crawlers read the initial HTML without running the site JavaScript.
-  const image = '/hemangion-share.png'
-  const expected = await readFile('public' + image)
   for (const userAgent of ['Twitterbot/1.0', 'Slackbot-LinkExpanding 1.0', 'facebookexternalhit/1.1']) {
     const crawler = await browser.newPage({ javaScriptEnabled: false, userAgent })
-    for (const route of ['/', '/docs/', '/editor/']) {
+    const titles = new Set()
+    const descriptions = new Set()
+    for (const { route, key, label } of Object.values(pages)) {
       const response = await crawler.goto(origin + route, { waitUntil: 'domcontentloaded' })
       assert.equal(response.status(), 200)
-      const meta = (key) => crawler.locator(`meta[property="${key}"],meta[name="${key}"]`).getAttribute('content')
-      assert.equal(await meta('og:url'), 'https://hemangion.dev' + route)
+      const meta = (key) =>
+        crawler.locator(`meta[property="${key}"],meta[name="${key}"]`).getAttribute('content')
+      const href = (selector) => crawler.locator('head link' + selector).getAttribute('href')
+      const title = await crawler.title()
+      const description = await meta('description')
+      assert.match(title, /hemangion/i)
+      assert.ok(description)
+      titles.add(title)
+      descriptions.add(description)
+      assert.equal(await href('[rel="canonical"]'), production + route)
+      assert.equal(await href('[rel="manifest"]'), '/manifest.json')
+      assert.equal(await href('[rel="apple-touch-icon"]'), '/apple-touch-icon.png')
+      assert.equal(await href('[rel="icon"][type="image/svg+xml"]'), '/favicon.svg')
+      for (const size of [16, 32]) {
+        assert.equal(await href(`[rel="icon"][sizes="${size}x${size}"]`), '/favicon-' + size + '.png')
+      }
+      assert.equal(await meta('theme-color'), '#0c0c0c')
+      assert.equal(await meta('thumbnail'), production + imagePath('thumbnail'))
+      assert.equal(await meta('og:url'), production + route)
+      assert.equal(await meta('og:site_name'), 'Hemangion')
       assert.equal(await meta('twitter:card'), 'summary_large_image')
       assert.equal(await meta('og:image:width'), '1200')
       assert.equal(await meta('og:image:height'), '630')
-      for (const key of ['og', 'twitter']) {
-        assert.ok(await meta(key + ':title'))
-        assert.ok(await meta(key + ':description'))
-        assert.ok(await meta(key + ':image:alt'))
-        assert.equal(await meta(key + ':image'), 'https://hemangion.dev' + image)
+      assert.equal(await meta('og:image:type'), 'image/png')
+      for (const network of ['og', 'twitter']) {
+        assert.equal(await meta(network + ':title'), title)
+        assert.equal(await meta(network + ':description'), description)
+        assert.equal(await meta(network + ':image:alt'), imageAlt(label))
+        assert.equal(await meta(network + ':image'), production + imagePath(key))
       }
+      await checkPNG(crawler.request, imagePath(key), 1200, 630)
     }
-    const png = await crawler.request.get(origin + image)
-    assert.equal(png.status(), 200)
-    assert.match(png.headers()['content-type'], /^image\/png/)
-    assert.ok(await samePreview(await png.body(), expected), 'Unexpected preview for ' + userAgent)
+    assert.equal(titles.size, 3)
+    assert.equal(descriptions.size, 3)
     await crawler.close()
   }
-  assert.equal(expected.readUInt32BE(16), 1200)
-  assert.equal(expected.readUInt32BE(20), 630)
-  console.log('Verified 1200 × 630 preview for home, docs and editor with three crawler user agents')
+  console.log(
+    'Verified route-specific 1200 × 630 previews for home, docs and editor with three crawler user agents',
+  )
   const page = await browser.newPage({ reducedMotion: 'reduce' })
+  await checkIcons(page.request)
+  console.log('Verified manifest, seven icons and 1080 × 1080 thumbnail')
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   page.on('response', (r) => {
