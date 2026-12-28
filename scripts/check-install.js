@@ -42,6 +42,27 @@ await once(server, 'listening')
 const local = 'http://127.0.0.1:' + server.address().port
 const origin = live ? 'https://hemangion.dev' : local
 const browser = await chromium.launch()
+// Hemangion and Hemogrid's CDN can losslessly recompress a PNG after the first request.
+async function samePreview(actual, expected) {
+  if (actual.equals(expected)) return true
+  const decoder = await browser.newPage()
+  try {
+    return await decoder.evaluate(async (images) => {
+      const pixels = await Promise.all(images.map(async (base64) => {
+        const image = new Image()
+        image.src = 'data:image/png;base64,' + base64
+        await image.decode()
+        if (image.naturalWidth !== 1200 || image.naturalHeight !== 630) throw Error('Wrong preview size')
+        const context = new OffscreenCanvas(1200, 630).getContext('2d')
+        context.drawImage(image, 0, 0)
+        return context.getImageData(0, 0, 1200, 630).data
+      }))
+      return pixels[0].every((channel, index) => channel === pixels[1][index])
+    }, [actual, expected].map(bytes => bytes.toString('base64')))
+  } finally {
+    await decoder.close()
+  }
+}
 try {
   // Preview crawlers read the initial HTML without running the site JavaScript.
   const image = '/hemangion-share.png'
@@ -66,7 +87,7 @@ try {
     const png = await crawler.request.get(origin + image)
     assert.equal(png.status(), 200)
     assert.match(png.headers()['content-type'], /^image\/png/)
-    assert.ok((await png.body()).equals(expected), 'Unexpected preview for ' + userAgent)
+    assert.ok(await samePreview(await png.body(), expected), 'Unexpected preview for ' + userAgent)
     await crawler.close()
   }
   assert.equal(expected.readUInt32BE(16), 1200)
