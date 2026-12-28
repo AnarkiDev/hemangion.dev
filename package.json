@@ -44,6 +44,6 @@
     "zustand": "^5.1.1"
   },
   "dependencies": {
-    "@anarkidev/design": "https://anarki.dev/design/anarkidev-design-0.7.1.tgz"
+    "@anarkidev/design": "https://anarki.dev/design/anarkidev-design-0.8.0.tgz"
   }
 }

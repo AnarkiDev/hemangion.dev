@@ -13,8 +13,7 @@ svg {
   display: block;
   flex-shrink: 0;
 }
-header,
-.brand,
+.studio header,
 #saved,
 .zoom,
 .actions,
@@ -24,24 +23,15 @@ header,
   align-items: center;
   gap: var(--space-2);
 }
-body > header {
-  height: var(--header);
-  padding-inline: var(--layout-product-gutter);
-  border-bottom: var(--shape-line) solid var(--color-line);
-}
-h1.a-display {
+.a-link.home h1 {
   margin: 0;
-  min-width: max-content;
+  font: inherit;
+  letter-spacing: inherit;
 }
-.brand {
-  font: var(--type-title);
-  color: inherit;
-  text-decoration: none;
-  letter-spacing: normal;
-}
-.brand svg {
-  height: var(--space-6);
-  fill: var(--color-signal);
+.a-header .a-nav {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 .divider,
 hr {
@@ -51,23 +41,23 @@ hr {
   margin: 0 var(--space-2);
   border: 0;
 }
-.crumb,
 #saved,
 .hint {
   color: var(--color-muted);
   font: var(--type-compact);
 }
+#export {
+  flex: none;
+}
 #project {
   min-width: 0;
   max-width: 29vw;
+  margin-right: auto;
 }
 #project strong {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.spacer {
-  flex: 1;
 }
 #run,
 #percent {
@@ -567,36 +557,26 @@ hr {
   padding: var(--shape-line) var(--space-1);
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 980px) {
-  #saved,
-  .crumb {
+@container anarki-header (max-width: 980px) {
+  #saved {
     display: none;
   }
-  header > .divider {
-    margin: 0;
-  }
 }
-@media (max-width: 680px) {
-  .brand span,
-  #export span + span,
-  #redo,
-  header > .divider,
-  #mini,
-  #map,
-  #map + .divider {
+@container anarki-header (max-width: 680px) {
+  .a-link.home h1,
+  #redo {
     display: none;
   }
   #project {
     max-width: 36vw;
     padding-inline: var(--space-1);
   }
-  body > header {
-    gap: var(--space-1);
-    padding-inline: var(--space-2);
-  }
-  #export {
-    width: 44px;
-    padding: 0;
+}
+@media (max-width: 680px) {
+  #mini,
+  #map,
+  #map + .divider {
+    display: none;
   }
   .tools {
     top: calc(var(--header) + var(--space-2));
@@ -818,9 +798,6 @@ hr {
 }
 .theme-panel .a-details[open] {
   gap: 0;
-}
-.a-form-red .brand svg {
-  fill: var(--color-ink);
 }
 #mini {
   background-color: var(--editor-canvas, var(--surface-bg));

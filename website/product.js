@@ -4,23 +4,36 @@ import { examples } from './examples.js'
 import { gallery, mountEditor } from './graph.js'
 import { loadEngine } from './flow.js'
 const $ = (id) => document.getElementById(id)
-const agent = $('agent')
+const agent = document.querySelector('[data-copy-agent]')
+const prompt = $('agent-prompt')
+prompt.textContent = `Read https://hemangion.dev/docs/ and inspect the app's workflow data and editor.
+In the package that renders the flow, run:
+npm install https://hemangion.dev
+For a pinned dependency, use the versioned package URL from the guide instead. Import { Flow, loadEngine } from 'hemangion'. Preserve existing node and edge IDs, data, custom content, routes and saved layouts. Use flow.update for moves and flow.setGraph for topology edits. Only run flow.layout on acyclic graphs without a saved layout. If embedding the editor, serve the package's editor folder on the same origin. Verify keyboard interaction, links, pan, zoom and persistence.`
+const status = $('copy-status')
+const label = agent.querySelector('.a-wide')
 let restoreAgent
 agent.onclick = async () => {
   try {
-    await navigator.clipboard.writeText(`Read https://hemangion.dev/docs/ and inspect the app's workflow data and editor.
-In the package that renders the flow, run:
-npm install https://hemangion.dev
-For a pinned dependency, use the versioned package URL from the guide instead. Import { Flow, loadEngine } from 'hemangion'. Preserve existing node and edge IDs, data, custom content, routes and saved layouts. Use flow.update for moves and flow.setGraph for topology edits. Only run flow.layout on acyclic graphs without a saved layout. If embedding the editor, serve the package's editor folder on the same origin. Verify keyboard interaction, links, pan, zoom and persistence.`)
-    agent.textContent = 'Copied'
-    clearTimeout(restoreAgent)
-    restoreAgent = setTimeout(() => (agent.textContent = 'Agent instructions'), 2000)
+    await navigator.clipboard.writeText(prompt.textContent)
   } catch {
-    location.assign('/docs/#quickstart')
+    $('copy-dialog').showModal()
+    window.getSelection().selectAllChildren(prompt)
+    return
   }
+  clearTimeout(restoreAgent)
+  label.textContent = 'Copied'
+  const notice = document.createElement('span')
+  notice.className = 'a-notice'
+  notice.textContent = 'Agent instructions copied'
+  status.replaceChildren(notice)
+  restoreAgent = setTimeout(() => {
+    label.textContent = 'Agent instructions'
+    status.replaceChildren()
+  }, 2000)
 }
 
-// Hemograph composition and reveal motion, ported from the installed 0.7.1 template.
+// Hemograph composition and reveal motion, ported from the installed template.
 function fit() {
   const h = document.querySelector('h1')
   if (!h?.offsetWidth) return

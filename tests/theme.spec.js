@@ -53,7 +53,7 @@ test('HEMANGION opens existing workflows and remembers subsequent edits and them
   })
   await page.emulateMedia({ colorScheme: 'light' })
   await page.reload()
-  await expect(page.locator('.brand')).toHaveText('HEMANGION')
+  await expect(page.locator('header .a-link.home')).toHaveText('HEMANGION')
   await expect(page).toHaveTitle('Existing workflow · HEMANGION')
   await expect(page.locator('#theme')).toHaveAccessibleName('Switch to light mode')
   await page.click('#settings')

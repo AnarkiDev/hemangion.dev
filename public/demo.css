@@ -1,15 +1,15 @@
-#agent {
-  margin-inline: var(--space-4);
+/* Keep the kit modal typography inside Hemograph's large-section layout. */
+.hg .a-modal h2 {
+  font: var(--type-section);
 }
-.hg header .gallery-link:last-child {
-  margin-left: 0;
-}
-@media (max-width: 480px) {
-  #agent {
-    margin-inline: var(--space-2);
-    padding-inline: var(--space-1);
-    font: var(--type-compact);
-  }
+#copy-status {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: var(--space-8);
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
 }
 #plot iframe {
   display: block;

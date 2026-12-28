@@ -48,7 +48,7 @@ test('dual palettes follow appearance, sync to other tabs, and never write the w
   await expect(page.locator('#canvas')).toHaveCSS('background-color', 'rgb(19, 21, 35)')
   await page.click('#theme')
   await expect(page.locator('#canvas')).toHaveCSS('background-color', 'rgb(252, 239, 228)')
-  await page.click('.brand')
+  await page.click('header .a-link.home')
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(12, 12, 12)')
   expect(
     await page.locator('body').evaluate((el) => getComputedStyle(el).getPropertyValue('--editor-canvas')),

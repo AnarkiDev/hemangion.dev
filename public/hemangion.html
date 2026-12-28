@@ -15,18 +15,41 @@
     <script type="module" src="website.js"></script>
   </head>
   <body class="a-page hg a-form-black">
-    <header>
-      <a href="https://anarki.dev/" aria-label="Anarki">
+    <header class="a-header sticky">
+      <a class="a-link home" href="/hemangion.html" aria-label="Hemangion home" aria-current="page">
         <svg viewBox="0 0 129 116" aria-hidden="true">
           <path
             d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
           />
         </svg>
       </a>
-      <a class="gallery-link" href="/docs/">Docs</a>
-      <button class="a-button ghost" type="button" id="agent" title="Copy the npm install command and integration instructions">Agent instructions</button>
-      <a class="gallery-link" href="/editor/">Open editor ↗</a>
+      <nav class="a-nav" aria-label="Hemangion">
+        <a class="a-link" href="/docs/">Docs</a>
+        <a class="a-link" href="/editor/" aria-label="Open editor">
+          <span class="a-wide">Open editor</span><span class="a-short">Editor</span><span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <button class="a-button secondary compact" type="button" id="agent" data-copy-agent
+        aria-label="Copy agent instructions" title="Copy agent instructions">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8 8h13v13H8zM4 16H3V3h13v1"/>
+        </svg>
+        <span class="a-wide">Agent instructions</span>
+      </button>
     </header>
+    <div id="copy-status" role="status"></div>
+    <dialog class="a-modal" id="copy-dialog" aria-labelledby="copy-title" aria-describedby="agent-prompt">
+      <form method="dialog">
+        <button class="a-button ghost a-dismiss" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4l10 10M14 4 4 14"/>
+          </svg>
+        </button>
+        <h2 id="copy-title">Copy manually</h2>
+        <p id="agent-prompt"></p>
+        <button class="a-button secondary" autofocus>Done</button>
+      </form>
+    </dialog>
     <main class="wrap">
       <section class="hero">
         <h1 class="a-display" aria-label="Hemangion">

@@ -8,12 +8,12 @@
       "fontWeight": "400",
       "lineHeight": "22.4px",
       "color": "rgb(255, 255, 255)",
-      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundColor": "rgb(12, 12, 12)",
       "paddingLeft": "30.72px",
       "paddingRight": "30.72px",
-      "gap": "normal",
+      "gap": "4px 20px",
       "borderRadius": "0px",
-      "minHeight": "0px",
+      "minHeight": "76px",
       "width": "768px",
       "height": "76px"
     },
@@ -133,12 +133,12 @@
       "fontWeight": "400",
       "lineHeight": "22.4px",
       "color": "rgb(255, 255, 255)",
-      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundColor": "rgb(12, 12, 12)",
       "paddingLeft": "30.72px",
       "paddingRight": "30.72px",
-      "gap": "normal",
+      "gap": "4px 20px",
       "borderRadius": "0px",
-      "minHeight": "0px",
+      "minHeight": "76px",
       "width": "768px",
       "height": "76px"
     },
@@ -252,19 +252,6 @@
     }
   },
   "controls": {
-    "action": {
-      "fontFamily": "Archivo, Arial, sans-serif",
-      "fontSize": "14px",
-      "fontWeight": "600",
-      "lineHeight": "18.2px",
-      "color": "rgb(12, 12, 12)",
-      "backgroundColor": "rgb(255, 61, 31)",
-      "paddingLeft": "16px",
-      "paddingRight": "16px",
-      "gap": "8px",
-      "borderRadius": "6px",
-      "minHeight": "44px"
-    },
     "select": {
       "fontFamily": "Archivo, Arial, sans-serif",
       "fontSize": "16px",
@@ -316,6 +303,19 @@
       "gap": "4px",
       "borderRadius": "6px",
       "minHeight": "auto"
+    },
+    "action": {
+      "fontFamily": "Archivo, Arial, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(40, 40, 40)",
+      "paddingLeft": "16px",
+      "paddingRight": "16px",
+      "gap": "8px",
+      "borderRadius": "6px",
+      "minHeight": "44px"
     }
   },
   "actual": {
@@ -324,8 +324,8 @@
       "fontSize": "14px",
       "fontWeight": "600",
       "lineHeight": "18.2px",
-      "color": "rgb(12, 12, 12)",
-      "backgroundColor": "rgb(255, 61, 31)",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(40, 40, 40)",
       "paddingLeft": "16px",
       "paddingRight": "16px",
       "gap": "8px",

@@ -34,42 +34,29 @@
       )
         document.body.classList.replace('a-form-white', 'a-form-black')
     </script>
-    <header>
-      <h1 class="a-display">
-        <a href="/hemangion.html" class="brand" aria-label="HEMANGION"
-          ><svg viewBox="0 0 129 116" aria-hidden="true">
-            <path
-              d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
-            /></svg
-          ><span>HEMANGION</span></a
-        >
-      </h1>
-      <i class="divider"></i><span class="crumb">Workflows</span
-      ><span class="crumb" data-icon="ChevronRight"></span>
-      <button class="a-button ghost" id="project" aria-label="Workflow menu">
-        <strong></strong><span data-icon="ChevronDown"></span>
+    <header class="a-header">
+      <a class="a-link home" href="/hemangion.html" aria-label="Hemangion home">
+        <svg width="30" height="28" fill="currentColor" viewBox="0 0 129 116" aria-hidden="true">
+          <path
+            d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
+          />
+        </svg>
+        <h1 class="a-display a-wide">HEMANGION</h1>
+      </a>
+      <nav class="a-nav" aria-label="Workflow commands">
+        <button class="a-button ghost" id="project" aria-label="Workflow menu" aria-controls="menu" aria-expanded="false">
+          <strong></strong><span data-icon="ChevronDown"></span>
+        </button>
+        <span id="saved"><span data-icon="CloudCheck"></span><span>Saved</span></span>
+        <button class="a-button ghost" id="undo" aria-label="Undo" title="Undo (⌘Z)" data-icon="Undo2"></button>
+        <button class="a-button ghost" id="redo" aria-label="Redo" title="Redo (⌘⇧Z)" data-icon="Redo2"></button>
+        <button id="export" class="a-button ghost compact" aria-label="Export" title="Export JSON">
+          <span data-icon="Download"></span><span class="a-wide">Export</span>
+        </button>
+      </nav>
+      <button id="run" class="a-button secondary compact" aria-label="Run flow" title="Run flow">
+        <span data-icon="Play"></span><span class="a-wide">Run flow</span>
       </button>
-      <div class="spacer"></div>
-      <span id="saved"><span data-icon="CloudCheck"></span><span>Saved</span></span>
-      <button
-        class="a-button ghost"
-        id="undo"
-        aria-label="Undo"
-        title="Undo (⌘Z)"
-        data-icon="Undo2"
-      ></button>
-      <button
-        class="a-button ghost"
-        id="redo"
-        aria-label="Redo"
-        title="Redo (⌘⇧Z)"
-        data-icon="Redo2"
-      ></button>
-      <i class="divider"></i>
-      <button id="export" class="a-button secondary" aria-label="Export" title="Export JSON">
-        <span data-icon="Download"></span><span>Export</span>
-      </button>
-      <button id="run" class="a-button primary"><span data-icon="Play"></span>Run flow</button>
     </header>
     <main id="canvas" aria-label="Flow canvas">
       <canvas id="overview" hidden></canvas>

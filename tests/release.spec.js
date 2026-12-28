@@ -56,6 +56,8 @@ for (const [width, height] of [
     await expect(agent).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
     await expect(agent).toHaveText('Copied')
+    await expect(agent.locator('svg')).toBeVisible()
+    await expect(page.locator('#copy-status')).toHaveText('Agent instructions copied')
     expect((await page.evaluate(() => navigator.clipboard.readText())).split('\n')).toContain(
       'npm install https://hemangion.dev',
     )

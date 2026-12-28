@@ -63,7 +63,6 @@ const editor = {
   segments: '.a-segments',
 }
 const settings = {
-  action: '#workspace .primary',
   select: '.a-select-trigger',
   field: '#workspace input',
   choice: '.a-choice',
@@ -103,6 +102,14 @@ for (const [width, height] of [
     await page.locator('.a-select-trigger').waitFor()
     await fonts(page)
     const controls = await visual(page, settings)
+    // Render the kit's compact agent action with the template styles. The guide
+    // site's own stylesheet overrides all button gaps for its documentation UI.
+    const guide = await readFile(path.join(kit, 'index.html'), 'utf8')
+    await page.locator('header').evaluate((header, html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html')
+      header.replaceWith(doc.querySelector('#copy-agent').closest('header'))
+    }, guide)
+    controls.action = (await visual(page, { action: '#copy-agent' })).action
     await page.goto(site)
     await expect(page.locator('#stage canvas')).toHaveCount(2)
     await expect(page.locator('#network-count')).toHaveText(/4,096 neurons · 1[0-9],[0-9]{3} synapses/)
@@ -239,8 +246,9 @@ test('editor switches, disabled controls, dropdown keys, focus return and persis
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('#undo')).toBeDisabled()
-  await page.locator('#run').hover()
-  await expect(page.locator('#run')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  const run = page.locator('#run')
+  await run.hover()
+  await expect(run).toHaveCSS('background-color', 'rgb(53, 53, 53)')
   await page.locator('#settings').focus()
   await page.keyboard.press('Enter')
   const combo = page.getByRole('combobox', { name: 'Appearance' })
@@ -269,7 +277,7 @@ test('editor switches, disabled controls, dropdown keys, focus return and persis
   await page.keyboard.press('Escape')
   await expect(page.locator('#settings')).toBeFocused()
   await page.click('#note')
-  await page.locator('.brand').click()
+  await page.locator('header .a-link.home').click()
   await page.getByRole('link', { name: 'Open editor' }).click()
   await expect(page.locator('.node')).toHaveCount(7)
 })

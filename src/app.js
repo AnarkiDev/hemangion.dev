@@ -18,6 +18,14 @@ import {
 // The website shares only the compiled module. Each canvas owns its Wasm memory.
 const demo = document.documentElement.hasAttribute('data-demo')
 const flow = new Flow((demo && window.frameElement?.engine) || (await loadEngine()))
+if (!demo) {
+  // Keep the canvas and overlays aligned with the kit's responsive header.
+  const header = $('body > header')
+  const syncHeader = () =>
+    document.body.style.setProperty('--header', header.getBoundingClientRect().height + 'px')
+  syncHeader()
+  new ResizeObserver(syncHeader).observe(header)
+}
 const view = new View(flow),
   canvas = $('#canvas'),
   menu = $('#menu'),
@@ -284,6 +292,7 @@ function closeMenu() {
     $(dismissThemes && $('#themes').offsetWidth ? '#themes' : '#settings').focus()
   dismissThemes?.()
   dismissThemes = undefined
+  $('#project').setAttribute('aria-expanded', 'false')
   $('#themes').setAttribute('aria-expanded', 'false')
   $('#settings').setAttribute('aria-expanded', 'false')
   if (menu.contains(document.activeElement)) document.activeElement.blur()
@@ -517,8 +526,9 @@ function palette(x = 86, y = innerHeight / 2 - 180, p, edge, wire) {
 }
 $('#add').onclick = () => palette()
 $('#note').onclick = () => add('note')
-$('#project').onclick = (e) =>
-  options(e.currentTarget.getBoundingClientRect().left, 56, [
+$('#project').onclick = (e) => {
+  const { left, bottom } = e.currentTarget.getBoundingClientRect()
+  options(left, bottom, [
     [
       'Rename',
       'Pencil',
@@ -554,6 +564,9 @@ $('#project').onclick = (e) =>
         ),
     ],
   ])
+  e.currentTarget.setAttribute('aria-expanded', 'true')
+  if (!e.detail) menu.querySelector('button').focus()
+}
 $('#export').onclick = () => {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(
@@ -1088,6 +1101,11 @@ window.onkeydown = (e) => {
       rulers.pair(selected.values().next().value, id)
     }
   }
+  if (e.key === 'Escape' && $('#project').getAttribute('aria-expanded') === 'true') {
+    closeMenu()
+    $('#project').focus()
+    return
+  }
   if (e.key === 'Escape' && menu.classList.contains('studio')) {
     closeMenu()
     return
@@ -1207,8 +1225,14 @@ function stop() {
   if (!running) return
   running = false
   runToken++
-  $('#run').innerHTML = icon('Play') + 'Run flow'
+  setRunButton('Play', 'Run flow')
   view.draw()
+}
+function setRunButton(image, label) {
+  const button = $('#run')
+  button.title = label
+  button.setAttribute('aria-label', label)
+  button.innerHTML = icon(image) + '<span class="a-wide">' + label + '</span>'
 }
 $('#run').onclick = async () => {
   if (running) {
@@ -1228,7 +1252,7 @@ $('#run').onclick = async () => {
   }
   const token = ++runToken
   running = true
-  $('#run').innerHTML = icon('Square') + 'Stop'
+  setRunButton('Square', 'Stop')
   toast('Previewing all paths locally')
   const levels = Map.groupBy(order, (v) => v.depth)
   for (const level of levels.values()) {
