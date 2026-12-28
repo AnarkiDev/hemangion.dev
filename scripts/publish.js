@@ -12,6 +12,10 @@ for (const file of await readdir('public')) {
 for (const file of await readdir('releases')) {
   if (/^hemangion-[0-9.]+\.tgz$/.test(file)) await copyFile('releases/' + file, 'dist/' + file)
 }
+// Promote only the release named by the SDK manifest. A missing archive must fail the build.
+const sdk = JSON.parse(await readFile('sdk/package.json', 'utf8'))
+if (sdk.name !== 'hemangion' || !/^\d+\.\d+\.\d+$/.test(sdk.version)) throw Error('Expected a stable Hemangion release')
+await copyFile('releases/hemangion-' + sdk.version + '.tgz', 'dist/latest.tgz')
 const editor = preview('index.html', await readFile('public/index.html', 'utf8'))
 await writeFile('dist/editor/index.html', editor.replace('href="/hemangion.html"', 'href="/"'))
 await copyFile('dist/docs.html', 'dist/docs/index.html')

@@ -9,7 +9,8 @@ import { once } from 'node:events'
 import assert from 'node:assert/strict'
 
 const run = promisify(execFile)
-const archive = 'hemangion-0.1.0.tgz'
+const sdk = JSON.parse(await readFile('sdk/package.json', 'utf8'))
+const archive = 'hemangion-' + sdk.version + '.tgz'
 const live = process.argv.includes('--live')
 await mkdir('.cache', { recursive: true })
 const cwd = await mkdtemp(path.resolve('.cache/consumer-'))
@@ -117,9 +118,12 @@ try {
   await page.getByRole('button', { name: 'JavaScript' }).click()
   const sample = await code.textContent()
   const embed = await page.locator('#embed pre').last().textContent()
-  const bytes = await fetch(origin + '/' + archive)
-  assert.ok(bytes.ok)
-  assert.ok(Buffer.from(await bytes.arrayBuffer()).equals(await readFile('releases/' + archive)))
+  const release = await readFile('releases/' + archive)
+  for (const name of [archive, 'latest.tgz']) {
+    const bytes = await fetch(origin + '/' + name)
+    assert.ok(bytes.ok)
+    assert.ok(Buffer.from(await bytes.arrayBuffer()).equals(release), name)
+  }
   await writeFile(path.join(cwd, 'package.json'), '{"name":"consumer","private":true,"type":"module"}')
   await run(
     'npm',
