@@ -13,3 +13,7 @@ await writeFile('dist/editor/index.html', editor.replace('href="/hemangion.html"
 await copyFile('dist/docs.html', 'dist/docs/index.html')
 await copyFile('dist/hemangion.html', 'dist/index.html')
 for (const name of ['LICENSE.lucide', 'LICENSE.xyflow']) await copyFile(name, 'dist/' + name + '.txt')
+
+// Expose only the public revision so a deployment can be verified without dashboard access.
+const revision = process.env.RENDER_GIT_COMMIT
+await writeFile('dist/revision.txt', (/^[a-f0-9]{40}$/.test(revision) ? revision : 'local') + '\n')
