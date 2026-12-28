@@ -1,0 +1,80 @@
+// Input indices make each sample a real, editable directed graph.
+const meter = (value) => ({ format: 'meter', value })
+const chart = (series) => ({ format: 'chart', series })
+const shot = (preview) => ({ preview, compact: true, sizing: 'fixed' })
+
+export const examples = [
+  {
+    name: 'AI agents',
+    animation: 'flow',
+    steps: [
+      ['trigger', 'Ask a question', 'What changed this week?'],
+      ['database', 'Recall context', 'Last 12 messages', [0]],
+      ['code', 'Plan research', 'Split into 3 tasks', [0], { symbol: 'Workflow' }],
+      ['request', 'Read uploads', '2 weekly reports', [0], { symbol: 'Upload' }],
+      ['database', 'Search docs', '8 relevant passages', [1, 2], { symbol: 'Search' }],
+      ['request', 'Search the web', '6 verified sources', [2]],
+      ['code', 'Analyze trends', 'Weekly signups', [2, 3], chart('2 6 4 9 10 7 11 8 10 14 12 18')],
+      ['code', 'Extract quotes', 'Match page numbers', [3], { symbol: 'Scan' }],
+      ['code', 'Rank evidence', 'Relevance', [4, 5], meter(94)],
+      ['code', 'Draft answer', 'Stream response', [5, 6], { symbol: 'Pencil' }],
+      ['code', 'Check citations', 'Validate source links', [6, 7], { symbol: 'CloudCheck' }],
+      ['request', 'Publish answer', 'Reply in thread', [8, 9, 10], { symbol: 'MessageSquare' }],
+      ['slack', 'Share summary', '#weekly-review', [9, 10]],
+    ],
+  },
+  {
+    name: 'App network',
+    animation: 'data',
+    route: 'smoothstep',
+    steps: [
+      ['trigger', 'Web client', '2,460 requests/s'],
+      ['trigger', 'Mobile app', '1,180 requests/s'],
+      ['trigger', 'Partner API', '420 requests/s'],
+      ['request', 'Edge network', 'Cache hit rate', [0, 1], meter(87)],
+      ['request', 'API gateway', 'p95 latency · 24 ms', [1, 2], chart('6 4 7 6 14 9 12 5 7 4 5 6')],
+      ['database', 'Asset cache', 'Static content', [3]],
+      ['code', 'Identity', 'Validate sessions', [3, 4], { symbol: 'CloudCheck' }],
+      ['code', 'Order service', '340 orders/min', [4]],
+      ['code', 'Event bus', 'Queue depth', [4], chart('3 4 6 5 12 3 6 9 10 13 3 2')],
+      ['database', 'Object storage', 'Media bucket', [5]],
+      ['database', 'Redis', 'Session store', [6]],
+      ['database', 'PostgreSQL', 'Primary cluster', [7]],
+      ['code', 'Stream worker', 'Aggregate events', [7, 8], { symbol: 'Webhook' }],
+      ['database', 'Read replica', 'Lag · 12 ms', [11]],
+      ['database', 'Warehouse', 'Usage analytics', [12], { symbol: 'Table2' }],
+    ],
+  },
+  {
+    name: 'AI media',
+    animation: 'comet',
+    steps: [
+      ['trigger', 'Scene prompt', 'Midnight courier. Rain.\nA race above the city.'],
+      ['custom', 'Character', 'Ink portrait', [0], shot('rider')],
+      ['custom', 'Location', 'Elevated highway', [0], shot('city')],
+      ['code', 'Style model', 'Black ink · halftone', [0], { symbol: 'Palette' }],
+      ['custom', 'Opening shot', 'Low-angle tracking', [1], shot('bike')],
+      ['custom', 'Chase shot', 'Rear camera', [1, 2], shot('escape')],
+      ['code', 'Motion path', 'Camera speed', [2, 3], chart('1 2 4 8 13 14 11 9 8 12 18 21')],
+      ['code', 'Cut to beat', '144 frames · 24 fps', [4], chart('2 9 2 4 2 8 2 4 2 9 2 4 2 8 2 4 2')],
+      ['custom', 'Animate', '5 s · highway run', [4, 5, 6], shot('rush')],
+      ['code', 'Ink pass', 'Line strength', [6], meter(86)],
+      ['custom', 'Midnight Run', '6 s · final cut', [7, 8, 9], shot('midnight')],
+    ],
+  },
+  {
+    name: 'Sales',
+    animation: 'flow',
+    steps: [
+      ['trigger', 'New lead', 'Form submitted'],
+      ['request', 'Enrich profile', 'Company lookup', [0]],
+      ['code', 'Verify email', 'Check domain', [0]],
+      ['hubspot', 'Create deal', 'HubSpot', [1]],
+      ['sheets', 'Log lead', 'Google Sheets', [2]],
+      ['gmail', 'Send welcome', 'Gmail', [2]],
+      ['slack', 'Notify sales', '#sales-team', [3]],
+      ['delay', 'Follow up', 'Wait 24 hours', [4, 5]],
+      ['database', 'Save record', 'Lead history', [6, 7]],
+    ],
+  },
+]

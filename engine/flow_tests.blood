@@ -1,0 +1,18 @@
+namespace hemangion
+
+test "native flow indexes stable ids, moves and arranges" {
+    let f = Flow.new([Node { id: 8, x: -20.0, y: 1.0 }, Node { id: 3, x: 90.0, y: 2.0 }],
+        [Edge { id: 77, source: 8, target: 3 }])?
+    assert f.outgoers(8) == [3]
+    assert f.incomers(3) == [8]
+    assert f.incident(3) == [77]
+    f.put(Node { id: 8, x: 200.0, y: 20.0 })?
+    assert f.visible(Rect { x: 100.0, y: 10.0, right: 180.0, bottom: 80.0 }, true) == [3]
+    f.arrange(false, 80.0, 40.0)?
+    assert f.node(3) is .Some(_)
+    let .Some(b) = f.bounds() else {
+        assert false
+        return
+    }
+    assert b.right == 524.0
+}

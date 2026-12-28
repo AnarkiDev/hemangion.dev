@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Developer guide · Hemangion</title>
+    <meta
+      name="description"
+      content="Install Hemangion, lay out a workflow in WebAssembly and embed the editor in JavaScript, React, Vue or Svelte."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/ui.css" />
+    <link rel="stylesheet" href="/forms.css" />
+    <link rel="stylesheet" href="/templates.css" />
+    <script defer src="/ui.js"></script>
+    <script defer src="/docs.js"></script>
+  </head>
+  <body class="a-page a-form-black">
+    <header class="wrap mast">
+      <a class="wordmark" href="/hemangion.html"
+        ><svg width="30" height="28" viewBox="0 0 129 116" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
+          /></svg
+        >Hemangion</a
+      >
+      <nav aria-label="Hemangion">
+        <a href="#quickstart" aria-current="page">Docs</a><a href="/hemangion.html#benchmarks">Benchmarks</a
+        ><a href="/hemangion.html#charts">Gallery</a>
+      </nav>
+      <a class="a-button secondary" href="/editor/">Open editor ↗</a>
+    </header>
+    <main class="wrap">
+      <div class="manual">
+        <div class="toc stack">
+          <b>Hemangion docs</b><a href="#quickstart">Quickstart</a><a href="#graph">Graph data</a
+          ><a href="#api">Flow API</a><a href="#embed">Embed</a><a href="#frameworks">Frameworks</a
+          ><a href="#errors">Errors</a>
+        </div>
+        <div class="stack" id="quickstart">
+          <div class="kicker">Developer guide / v0.1.0</div>
+          <h1 class="a-display">Build a flow.</h1>
+          <p>
+            Install the package, then run the JavaScript example in an ES module. The Blood engine ships
+            inside the module and runs in browsers and Node.js.
+          </p>
+          <div class="endpoint"><b>npm</b> hemangion@0.1.0</div>
+          <div class="codebox">
+            <div class="between">
+              <div class="a-segments" role="group" aria-label="Language">
+                <button type="button" aria-pressed="true">Shell</button
+                ><button type="button" aria-pressed="false">JavaScript</button>
+              </div>
+              <button type="button" class="a-button ghost">Copy</button>
+            </div>
+            <pre tabindex="0">npm install https://hemangion.dev/hemangion-0.1.0.tgz</pre>
+          </div>
+          <h2 class="a-section">Expected output</h2>
+          <pre class="response">ask → search → reply</pre>
+          <p>
+            The example builds two connections, lays out the three nodes from left to right and prints their
+            execution order. To draw the same workflow, reuse the nodes and edges in the editor below.
+          </p>
+        </div>
+      </div>
+      <section class="chapter split" id="graph">
+        <h2 class="a-section">Graph data</h2>
+        <div class="stack">
+          <div class="lineitem"><code>nodes</code>Node[]</div>
+          <p>
+            Give each node a unique string id and a position with numeric x and y coordinates. Optional width
+            and height set its bounds. The editor also needs data.label and accepts data.description.
+          </p>
+          <div class="lineitem"><code>edges</code>Edge[]</div>
+          <p>
+            Give each connection a unique string id. Its source and target must match existing node IDs. The
+            editor can display a label and animate a numeric data.value.
+          </p>
+          <div class="lineitem"><code>viewport</code>Viewport</div>
+          <p>
+            Store the pan offsets x and y and a positive zoom factor alongside the graph. Use fitView to
+            calculate a starting view.
+          </p>
+        </div>
+      </section>
+      <section class="chapter split" id="api">
+        <h2 class="a-section">Flow API</h2>
+        <div class="stack">
+          <div class="lineitem"><code>loadEngine()</code>Promise</div>
+          <p>
+            Await the shared WebAssembly module once. Pass it to new Flow(module, nodes, edges) for each
+            independent graph. Call flow.dispose() when done.
+          </p>
+          <div class="lineitem"><code>layout(vertical, gap, spacing)</code></div>
+          <p>
+            Arrange an acyclic graph in layers. Pass true to run top to bottom. Defaults are false, 126 and
+            84. Layout updates positions in place, so skip it when restoring a saved layout.
+          </p>
+          <div class="lineitem"><code>order()</code></div>
+          <p>
+            Read the topological order as a list of node and depth pairs. To follow propagation across links
+            in either direction, call wave(id) for destination indices, hop counts and edge indices.
+          </p>
+          <div class="lineitem"><code>getOutgoers(id)</code></div>
+          <p>
+            Find downstream nodes. Use getIncomers(id) for upstream nodes and getConnectedEdges(id) for
+            incident connections.
+          </p>
+          <div class="lineitem"><code>getNodesInside(rect, partial)</code></div>
+          <p>
+            Query a rectangle with x, y, width and height in graph coordinates. Set partial to true to include
+            nodes crossing the boundary.
+          </p>
+          <div class="lineitem"><code>update(id, position)</code></div>
+          <p>
+            Move a node and update its spatial index together. Pass width and height as the next two arguments
+            to resize. Use setGraph(nodes, edges) after adding or removing nodes or edges.
+          </p>
+          <div class="lineitem"><code>fitView(width, height)</code></div>
+          <p>
+            Get a viewport for the available pixels. Convert pointer coordinates with
+            screenToFlowPosition(point, viewport) and project graph coordinates with
+            flowToScreenPosition(point, viewport).
+          </p>
+          <div class="lineitem"><code>path(start, end, type)</code></div>
+          <p>Return SVG path data between two points. Choose bezier, straight, step or smoothstep.</p>
+        </div>
+      </section>
+      <section class="chapter split" id="embed">
+        <h2 class="a-section">Embed</h2>
+        <div class="stack">
+          <p>
+            Copy the editor folder into the static assets of your app. Serve it from the same origin as its
+            parent. The example assumes your app serves public at the site root.
+          </p>
+          <div class="manual">
+            <div class="toc stack"><b>Assets</b></div>
+            <div class="stack">
+              <pre class="response">
+mkdir -p public/flow
+cp -R node_modules/hemangion/editor/. public/flow/</pre>
+            </div>
+          </div>
+          <p>
+            Give the container a height. Add this to the quickstart module in a browser app that resolves npm
+            imports. The iframe has its own canvas and keyboard shortcuts.
+          </p>
+          <div class="manual">
+            <div class="toc stack"><b>Editor</b></div>
+            <div class="stack">
+              <pre class="response">
+import { mountFlow } from 'hemangion'
+
+const root = document.createElement('div')
+root.style.height = '70vh'
+document.body.append(root)
+const editor = mountFlow(root, {
+  url: '/flow/index.html',
+  nodes, edges,
+  onChange(graph) {
+    console.log(graph)
+  }
+})</pre>
+            </div>
+          </div>
+          <p>
+            Save changes in your host application. Call editor.update(graph) to load saved state and
+            editor.destroy() on unmount. The editor simulates workflow runs locally and makes no service
+            calls.
+          </p>
+        </div>
+      </section>
+      <section class="chapter split" id="frameworks">
+        <h2 class="a-section">Frameworks</h2>
+        <div>
+          <details class="a-details">
+            <summary>React</summary>
+            <p>
+              Import the named HemangionFlow component from hemangion/react. Pass url, nodes, edges, onReady
+              and onChange as props. Set a height on its parent.
+            </p>
+          </details>
+          <details class="a-details">
+            <summary>Vue 3</summary>
+            <p>
+              Import HemangionFlow from hemangion/vue as a named export. Bind url, nodes and edges, then
+              listen for ready and change events.
+            </p>
+          </details>
+          <details class="a-details">
+            <summary>Svelte 5</summary>
+            <p>
+              Use the default export of hemangion/svelte. Pass url, nodes, edges, onReady and onChange. The
+              component releases the iframe when unmounted.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="chapter split" id="errors">
+        <h2 class="a-section">Errors</h2>
+        <div>
+          <details class="a-details">
+            <summary>Missing edge endpoint</summary>
+            <p>
+              Check that both IDs are strings and exist in the current nodes array. Update the whole graph
+              together when deleting nodes.
+            </p>
+          </details>
+          <details class="a-details">
+            <summary>Cycle detected</summary>
+            <p>
+              Remove the loop before calling layout or order. To keep feedback loops, supply positions
+              yourself and use the neighbor queries.
+            </p>
+          </details>
+          <details class="a-details">
+            <summary>Empty editor</summary>
+            <p>
+              Check the container height and open the editor URL directly. Serve all the copied files,
+              including hemangion.wasm with the application/wasm content type. Use the same protocol, host and
+              port as the parent.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap base">
+      <span>Hemangion / 0.1.0</span><a href="/hemangion.html">Home</a><a href="#quickstart">Quickstart</a
+      ><a href="https://github.com/AnarkiDev/hemangion.dev">GitHub ↗</a><a href="/editor/">Open editor ↗</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HEMANGION · Flow engine</title>
+    <meta name="description" content="Build and explore node-based workflows with Hemangion, a Blood and WebAssembly graph engine with an interactive editor." />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="forms.css" />
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/mark.svg" />
+    <script defer src="ui.js"></script>
+    <script type="module" src="website.js"></script>
+  </head>
+  <body class="a-page hg a-form-black">
+    <header>
+      <a href="https://anarki.dev/" aria-label="Anarki">
+        <svg viewBox="0 0 129 116" aria-hidden="true">
+          <path
+            d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
+          />
+        </svg>
+      </a>
+      <a class="gallery-link" href="/docs/">Docs</a>
+      <button class="a-button ghost" type="button" id="agent" title="Copy the npm install command and integration instructions">Agent instructions</button>
+      <a class="gallery-link" href="/editor/">Open editor ↗</a>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1 class="a-display" aria-label="Hemangion">
+          <span>HEMANGION</span><span aria-hidden="true">HEMANGION</span>
+        </h1>
+        <div class="intro">
+          <p>
+            A node-based flow engine built with
+            <a href="https://blood-lang.org/">Blood</a>
+          </p>
+          <a href="#benchmarks" class="jump">See benchmarks</a>
+        </div>
+      </section>
+      <section id="engine">
+        <div class="engineTools" role="group" aria-label="Network controls">
+          <span class="caption" id="network-count"></span>
+          <div class="controls">
+            <button id="pause" aria-controls="stage" hidden>Pause</button>
+            <button id="reset" aria-controls="stage" hidden>Reset view</button>
+          </div>
+        </div>
+        <div
+          id="stage"
+          tabindex="0"
+          role="group"
+          aria-label="Synaptic network. Enter fires a neuron. Arrows pan. Plus and minus zoom. End resets the view."
+          aria-describedby="network-count"
+        ></div>
+        <p class="hint">
+          Click to fire · Drag to pan · Shift-drag to move a neuron · Pinch or scroll to zoom
+        </p>
+        <a href="/editor/">Open the editor ↗</a>
+      </section>
+      <section id="benchmarks" class="a-inverse a-form-red" aria-labelledby="bench-title">
+        <h2 class="a-section" id="bench-title">Benchmarks</h2>
+        <div class="pick">
+          <span id="load-label">Workload</span>
+          <div
+            class="inverse-controls"
+            id="load"
+            role="group"
+            aria-labelledby="load-label"
+            aria-describedby="configuration"
+          ></div>
+          <span id="action-label">Action</span>
+          <div class="inverse-controls" id="action" role="group" aria-labelledby="action-label"></div>
+          <p id="configuration" aria-live="polite"></p>
+        </div>
+        <div id="scores">
+          <div class="metrics" id="ratios"></div>
+          <div id="bars"></div>
+        </div>
+        <details class="method">
+          <summary>Test setup and raw results</summary>
+          <p>
+            Eleven timed batches on <span id="machine"></span>. Each ratio divides xyflow time by Hemangion
+            time for the same operation on a grid. Values above 1× favor Hemangion. Bars show median time
+            per operation, lower is better. Hemangion builds indexes up front. Queries exclude that setup
+            and browser rendering. The source download includes the browser trials and all engine
+            operations.
+          </p>
+          <a id="download" download="hemangion-results.json">Download results ↓</a>
+        </details>
+      </section>
+      <section id="charts" aria-labelledby="gallery-title">
+        <h2 class="a-section" id="gallery-title">Workflow gallery</h2>
+        <div class="tools">
+          <div id="types" role="group" aria-label="Use case"></div>
+          <div class="controls" role="group" aria-label="Graph controls">
+            <details id="performance">
+              <summary>
+                <span><b id="actual">–</b> nodes</span><span><b id="capacity">–</b> edges</span>
+              </summary>
+              <p>
+                Drag a node to move it. Double-click or press Enter to edit. Drag between ports to connect
+                nodes. Drag the background to pan, or double-click it to fit the graph.
+              </p>
+            </details>
+            <button id="expand" aria-label="Expand graph" aria-expanded="false" aria-controls="plot">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="plot" role="group" aria-label="Interactive workflow with simulated data"></div>
+        <div class="caption">
+          <span id="sample-info">Simulated data</span>
+          <button id="clips" aria-controls="plot" hidden>Pause videos</button>
+          <div id="ranges" role="group" aria-label="Node count"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="https://anarki.dev/" aria-label="Anarki">
+        <svg viewBox="0 0 100.43 100" aria-hidden="true">
+          <defs>
+            <clipPath id="ht">
+              <path d="M-20 -10H140V65.2L-20 76.6Z" />
+            </clipPath>
+            <clipPath id="hb">
+              <path d="M-20 76.6L140 65.2V120H-20Z" />
+            </clipPath>
+          </defs>
+          <g id="anarki-mark">
+            <g class="t">
+              <path
+                clip-path="url(#ht)"
+                d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+              />
+            </g>
+            <g class="b">
+              <path
+                clip-path="url(#hb)"
+                d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+              />
+            </g>
+          </g>
+        </svg>
+      </a>
+      <p>Built with <a href="https://blood-lang.org/">Blood</a></p>
+    </footer>
+  </body>
+</html>

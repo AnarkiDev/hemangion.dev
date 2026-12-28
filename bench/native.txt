@@ -1,0 +1,10 @@
+name                            median ns/iter  p95 ns/iter  peak RSS
+---------------------------------------------------------------------
+plexus.bench_index_10k                  135750       150818   2.4 MiB
+plexus.bench_layout_10k                 101924       104381   3.5 MiB
+plexus.bench_move_10k                     4.99         5.14   2.6 MiB
+plexus.bench_move_boundary_10k           48.91        50.43   2.6 MiB
+plexus.bench_order_10k                   25657        28820   2.4 MiB
+plexus.bench_outgoers_10k                 2.36         2.39   2.4 MiB
+plexus.bench_visible_10k                 289.9        341.1   2.6 MiB
+bench: 7 benchmarks (-O3)

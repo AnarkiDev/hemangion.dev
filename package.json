@@ -1,0 +1,46 @@
+{
+  "name": "hemangion",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "sh scripts/build.sh",
+    "dev": "node scripts/serve.js",
+    "test": "cd engine && BLOOD_DB=${BLOOD_DB:-${TMPDIR:-/tmp}/hemangion-$(id -u)-store} blood test && cd .. && node --test tests/engine.test.js && playwright test",
+    "bench": "node bench/run.js",
+    "bundle": "esbuild src/app.js --bundle --external:./flow.js --format=esm --outfile=public/app.js && npm run site",
+    "predev": "npm run bundle",
+    "prebench": "npm run build",
+    "pretest": "npm run build",
+    "profile:brain": "npm run build && node bench/brain.js",
+    "profile": "npm run build && node bench/interaction.js --studio && node bench/interaction.js --effects && node bench/design.js",
+    "site": "node scripts/website.js",
+    "design:check": "npm exec --offline -- anarki-design check public/index.html public/hemangion.html public/mark.svg public/style.css public/demo.css public/flow.js src website scripts/website.js public/ui.css public/forms.css public/product.css public/ui.js public/docs.html public/docs.js public/templates.css scripts/publish.js scripts/package.js",
+    "package": "npm run bundle && node scripts/package.js",
+    "release:site": "npm run bundle && npm run design:check && node scripts/publish.js",
+    "check-install": "node scripts/check-install.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "classcat": "^5.0.5",
+    "d3-drag": "^3.0.1",
+    "d3-interpolate": "^3.0.2",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "postcss": "^8.5.35",
+    "postcss-import": "^17.0.1",
+    "postcss-nested": "^9.0.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-compiler-runtime": "^1.0.0",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.63.0",
+    "vue": "^3.5.48",
+    "zustand": "^5.1.1"
+  },
+  "dependencies": {
+    "@anarkidev/design": "https://anarki.dev/design/anarkidev-design-0.6.0.tgz"
+  }
+}

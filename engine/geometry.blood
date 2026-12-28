@@ -1,0 +1,195 @@
+namespace hemangion
+
+/// Fit a rectangle, leaving an equal margin in screen pixels on each side.
+pub fn fit(x: f64, y: f64, w: f64, h: f64, width: f64, height: f64, pad: f64, lo: f64, hi: f64, mut out: [f64]) {
+    let z = std.num.clamp(std.num.min((width - 2.0 * pad) / std.num.max(1.0, w),
+        (height - 2.0 * pad) / std.num.max(1.0, h)), lo, hi)
+    out[0] = width * 0.5 - (x + w * 0.5) * z
+    out[1] = height * 0.5 - (y + h * 0.5) * z
+    out[2] = z
+}
+
+pub fn project(point: f64, translation: f64, zoom: f64, grid: f64) -> f64 {
+    let value = (point - translation) / zoom
+    if grid > 0.0 { (value / grid + 0.5).floor() * grid } else { value }
+}
+
+pub fn control(distance: f64, curvature: f64) -> f64 {
+    if distance >= 0.0 { distance * 0.5 } else { curvature * 25.0 * (-distance).sqrt() }
+}
+
+test "negative coordinates snap to nearest line" {
+    assert project(-65.0, 5.0, 2.0, 10.0) == -30.0
+}
+
+/// A complete binary tree. Slot zero is unused. Leaf slots store x0,y0,x1,y1.
+/// Inverted rectangles represent padding beyond the last node.
+@inline
+priv fn merge(mut tree: [f64], i: u64) {
+    let left = i * 8
+    for j in 0..2 {
+        let a = tree[left + j]
+        let b = tree[left + j + 4]
+        let c = tree[left + j + 2]
+        let d = tree[left + j + 6]
+        tree[i * 4 + j] = std.num.min(a, b)
+        tree[i * 4 + j + 2] = std.num.max(c, d)
+    }
+}
+
+pub fn rebuild(mut tree: [f64], count: u32) {
+    let capacity = tree.len() / 8
+    for i in count.to_u64()..capacity {
+        let p = (capacity + i) * 4
+        tree[p] = 1.0e30
+        tree[p + 1] = 1.0e30
+        tree[p + 2] = -1.0e30
+        tree[p + 3] = -1.0e30
+    }
+    let k = capacity
+    while k > 1 {
+        k -= 1
+        merge(mut tree, k)
+    }
+}
+
+pub fn update(mut tree: [f64], id: u32, x: f64, y: f64, w: f64, h: f64) {
+    let k = tree.len() / 8 + id.to_u64()
+    tree[k * 4] = x
+    tree[k * 4 + 1] = y
+    tree[k * 4 + 2] = x + w
+    tree[k * 4 + 3] = y + h
+    while k > 1 {
+        k /= 2
+        let p = k * 4
+        let left = tree[p]
+        let top = tree[p + 1]
+        let right = tree[p + 2]
+        let bottom = tree[p + 3]
+        merge(mut tree, k)
+        // Unchanged parent bounds imply all higher ancestors are still valid.
+        if tree[p] == left && tree[p + 1] == top && tree[p + 2] == right && tree[p + 3] == bottom {
+            break
+        }
+    }
+}
+
+@derive(Copy)
+pub struct Rect {
+    pub x: f64
+    pub y: f64
+    pub right: f64
+    pub bottom: f64
+}
+
+@inline
+priv fn sibling(slot: u64) -> u64 {
+    // Increment past the entire subtree and remove carried bits in one step.
+    let next = slot + 1
+    let k = next >> next.trailing_zeros()
+    if k == 1 { 0 } else { k }
+}
+
+/// Visit leaves in node order, skipping disjoint subtrees in constant time.
+/// The native API collects stable IDs and Wasm writes directly into a bounded slice.
+@inline(always)
+priv fn walk_visible(tree: [f64], r: Rect, partial: bool, limit: u64, push: (u64, u64) -> ()) -> u64 {
+    let capacity = tree.len() / 8
+    let count: u64 = 0
+    let k: u64 = 1
+    while k != 0 && count < limit {
+        let p = k * 4
+        if tree[p + 1] < r.bottom && tree[p + 3] > r.y && tree[p] < r.right && tree[p + 2] > r.x {
+            if k < capacity {
+                k *= 2
+                continue
+            }
+            if partial || (tree[p] >= r.x && tree[p + 1] >= r.y && tree[p + 2] <= r.right && tree[p + 3] <= r.bottom) {
+                push(count, k - capacity)
+                count += 1
+            }
+        }
+        k = sibling(k)
+    }
+    count
+}
+
+pub fn inside(tree: [f64], x: f64, y: f64, w: f64, h: f64, partial: bool, mut out: [u32]) -> u32 {
+    let limit = out.len()
+    let r = Rect { x: x, y: y, right: x + w, bottom: y + h }
+    let n = walk_visible(tree, r, partial, limit) { i, id => out[i] = id.to_u32() }
+    n.to_u32()
+}
+
+/// Apply a whole layout in O(n) with a single bottom-up bounds pass.
+pub fn relocate(mut tree: [f64], xy: [f64]) {
+    let base = tree.len() / 2
+    let n = xy.len() / 2
+    for i in 0..n {
+        let p = base + 4 * i
+        let w = tree[p + 2] - tree[p]
+        let h = tree[p + 3] - tree[p + 1]
+        tree[p] = xy[2 * i]
+        tree[p + 1] = xy[2 * i + 1]
+        tree[p + 2] = xy[2 * i] + w
+        tree[p + 3] = xy[2 * i + 1] + h
+    }
+    rebuild(mut tree, n.to_u32())
+}
+
+/// Keep the graph point beneath the anchor fixed while scaling.
+pub fn zoom_at(x: f64, y: f64, zoom: f64, ax: f64, ay: f64, factor: f64, mut out: [f64]) {
+    let z = std.num.clamp(zoom * factor, 0.025, 3.0)
+    out[0] = ax - (ax - x) * z / zoom
+    out[1] = ay - (ay - y) * z / zoom
+    out[2] = z
+}
+
+/// Stable layered layout using the depth plane returned by order. Each rank
+/// is centered independently. Prefix sums keep variable-sized nodes disjoint.
+pub fn layout(tree: [f64], depths: [u32], vertical: bool, gap: f64, spacing: f64, mut out: [f64]) {
+    let n = depths.len()
+    let ranks: u64 = 0
+    for depth in depths { ranks = std.num.max(ranks, depth.to_u64() + 1) }
+    let widths = Vec.filled<f64>(ranks, 0.0)
+    let heights = Vec.filled<f64>(ranks, 0.0)
+    let axis: u64 = if vertical { 1 } else { 0 }
+    let cross = 1 - axis
+    let base = tree.len() / 2
+    for i in 0..n {
+        let rank = depths[i].to_u64()
+        let p = base + 4 * i
+        let w = tree[p + axis + 2] - tree[p + axis]
+        let h = tree[p + cross + 2] - tree[p + cross]
+        if w > widths[rank] { widths[rank] = w }
+        heights[rank] += h + spacing
+    }
+    let start = 0.0
+    for i in 0..ranks {
+        let next = start + widths[i] + gap
+        widths[i] = start
+        start = next
+        let size = heights[i] - spacing
+        heights[i] = -size * 0.5
+    }
+    for i in 0..n {
+        let rank = depths[i].to_u64()
+        let p = base + 4 * i + cross
+        out[2 * i + axis] = widths[rank]
+        out[2 * i + cross] = heights[rank]
+        heights[rank] += tree[p + 2] - tree[p] + spacing
+    }
+}
+
+test "layered layout and pointer centered zoom" {
+    let tree: [f64; 32] = [0.0; 32]
+    let out: [f64; 6] = [0.0; 6]
+    for i in 0..3 { update(mut tree, i.to_u32(), 0.0, 0.0, 10.0, 20.0) }
+    layout(tree, [0,1,1], true, 5.0, 2.0, mut out)
+    assert out[2] == -11.0
+    assert out[4] == 1.0
+    assert out[5] == 25.0
+    zoom_at(20.0, 0.0, 1.0, 40.0, 12.0, 2.0, mut out)
+    assert out[0] == 0.0
+    assert out[1] == -12.0
+}

@@ -1,0 +1,265 @@
+import { choose } from './select.js'
+import { test, expect } from '@playwright/test'
+import fs from 'node:fs/promises'
+const card = (p, id) => p.locator('.node[data-id="' + id + '"]')
+const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('hemangion.flow.v1')))
+async function drag(p, el, dx, dy) {
+  const b = await el.boundingBox(),
+    x = b.x + b.width / 2,
+    y = b.y + b.height / 2
+  await p.mouse.move(x, y)
+  await p.mouse.down()
+  await p.mouse.move(x + dx, y + dy, { steps: 6 })
+  await p.mouse.up()
+}
+test.beforeEach(async ({ page }) => {
+  const errors = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.errors = errors
+  await page.goto('/')
+  await expect(page.locator('.node')).toHaveCount(6)
+})
+test.afterEach(async ({ page }) => expect(page.errors).toEqual([]))
+
+test('drag, resize, undo, redo and reload', async ({ page: p }) => {
+  const a = card(p, 1)
+  await drag(p, a, 64, -25)
+  const moved = (await saved(p)).nodes[0].position.x
+  expect(moved).toBeGreaterThan(55)
+  await drag(p, a.locator('.grip'), 45, 25)
+  expect((await saved(p)).nodes[0].width).toBeGreaterThan(250)
+  await p.click('#undo')
+  await p.click('#undo')
+  expect((await saved(p)).nodes[0].position.x).toBe(0)
+  await p.click('#redo')
+  await p.reload()
+  await expect(a).toBeVisible()
+  expect((await saved(p)).nodes[0].position.x).toBe(moved)
+})
+test('new node, edit text safely and delete', async ({ page: p }) => {
+  await p.click('#add')
+  await p.getByRole('searchbox').fill('delay')
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.node')).toHaveCount(7)
+  const n = p.locator('.delay')
+  await n.dblclick()
+  await p.getByLabel('Title').fill('<em>Wait</em>')
+  await p.click('dialog .primary')
+  await expect(n.locator('strong')).toHaveText('<em>Wait</em>')
+  await expect(n.locator('em')).toHaveCount(0)
+  await n.click()
+  await p.keyboard.press('Backspace')
+  await expect(n).toHaveCount(0)
+})
+test('connect handles, reject duplicate, delete incident edges', async ({ page: p }) => {
+  const a = card(p, 1).locator('.out'),
+    b = card(p, 5).locator('.in')
+  await a.dragTo(b)
+  await expect(p.locator('.edge')).toHaveCount(6)
+  await a.dragTo(b)
+  await expect(p.locator('.edge')).toHaveCount(6)
+  await card(p, 5).click()
+  await p.keyboard.press('Delete')
+  await expect(p.locator('.edge')).toHaveCount(3)
+  await p.keyboard.press('Control+z')
+  await expect(p.locator('.edge')).toHaveCount(6)
+})
+test('insert, label and reroute', async ({ page: p }) => {
+  await p.locator('.insert').first().click()
+  await p.locator('#menu button', { hasText: 'Database' }).click()
+  await expect(p.locator('.node')).toHaveCount(7)
+  await expect(p.locator('.edge')).toHaveCount(6)
+  await p.locator('.yes').click()
+  await p.getByLabel('Label').fill('High')
+  await choose(p, 'select[name=type]', 'step')
+  await p.click('dialog .primary')
+  await expect(p.locator('.badge').first()).toHaveText('High')
+  await expect(p.locator('[data-edge=e1]')).toHaveAttribute('d', /H.*V/)
+})
+test('pan, zoom at pointer, minimap and fit', async ({ page: p }) => {
+  const start = await p.locator('#world').getAttribute('style')
+  await p.click('#hand')
+  await drag(p, p.locator('#canvas'), 50, -40)
+  expect(await p.locator('#world').getAttribute('style')).not.toBe(start)
+  await p.click('#plus')
+  await expect(p.locator('#percent')).toHaveText('125%')
+  await p.click('#mini')
+  await p.click('#map')
+  await expect(p.locator('#mini')).toBeHidden()
+  await p.click('#fit')
+  await expect(p.locator('#world')).toHaveAttribute('style', start)
+})
+test('multi-select, duplicate induced subgraph and undo', async ({ page: p }) => {
+  await card(p, 1).click()
+  await card(p, 2).click({ modifiers: ['Shift'] })
+  await p.keyboard.press('Control+d')
+  await expect(p.locator('.node')).toHaveCount(8)
+  await expect(p.locator('.edge')).toHaveCount(6)
+  await p.keyboard.press('Control+z')
+  await expect(p.locator('.node')).toHaveCount(6)
+})
+test('export, blank project, import and invalid file recovery', async ({ page: p }) => {
+  const pending = p.waitForEvent('download')
+  await p.click('#export')
+  const json = await fs.readFile(await (await pending).path())
+  await p.click('#project')
+  await p.getByText('New workflow').click()
+  await p.click('dialog .primary')
+  await expect(p.locator('.node')).toHaveCount(0)
+  await p.setInputFiles('#import', { name: 'sample.json', mimeType: 'application/json', buffer: json })
+  await expect(p.locator('.node')).toHaveCount(6)
+  await p.setInputFiles('#import', {
+    name: 'broken.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{}'),
+  })
+  await expect(p.locator('#toast')).toContainText('Invalid')
+  await expect(p.locator('.node')).toHaveCount(6)
+})
+test('playback, layout and cycle detection', async ({ page: p }) => {
+  await p.click('#arrange')
+  await p.click('#run')
+  await expect(p.locator('#toast')).toContainText('Preview complete')
+  await p.click('#run')
+  await card(p, 4).locator('.out').dragTo(card(p, 2).locator('.in'))
+  await p.click('#run')
+  await expect(p.locator('#toast')).toContainText('Cycle')
+})
+test('phone layout keeps all cards in viewport', async ({ page: p }) => {
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.evaluate(() => localStorage.clear())
+  await p.reload()
+  await expect(p.locator('.vertical .node')).toHaveCount(6)
+  for (const n of await p.locator('.node').all()) {
+    const b = await n.boundingBox()
+    expect(b.width).toBeGreaterThan(150)
+    expect(b.x).toBeGreaterThan(0)
+    expect(b.x + b.width).toBeLessThan(390)
+    expect(b.y).toBeGreaterThan(115)
+    expect(b.y + b.height).toBeLessThan(790)
+  }
+  await p.screenshot({ path: '.cache/mobile.png' })
+})
+test('large graph uses overview, then mounts visible cards on zoom', async ({ page: p }) => {
+  const { grid } = await import('../bench/fixture.js')
+  const graph = grid(10000)
+  await p.setInputFiles('#import', {
+    name: 'grid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(graph)),
+  })
+  await expect(p.locator('#overview')).toBeVisible()
+  await p.locator('#canvas').dblclick()
+  await expect(p.locator('#overview')).toBeHidden()
+  const count = await p.locator('.node').count()
+  expect(count).toBeGreaterThan(10)
+  expect(count).toBeLessThan(110)
+})
+test('edge and card elements survive a drag, undo and cancellation', async ({ page: p }) => {
+  const unaffected = p.locator('[data-edge=e3]')
+  const path = await unaffected.elementHandle()
+  const a = card(p, 1)
+  const start = (await saved(p)).nodes[0].position
+  await drag(p, a, 60, 32)
+  expect(await path.evaluate((el) => el.isConnected)).toBe(true)
+  await p.click('#note')
+  await p.click('#undo')
+  await p.click('#undo')
+  expect((await saved(p)).nodes[0].position).toEqual(start)
+  await p.click('#redo')
+  const after = (await saved(p)).nodes[0].position
+  expect(after.x).toBeGreaterThan(start.x)
+  const original = await a.boundingBox()
+  await p.mouse.move(original.x + 35, original.y + 45)
+  await p.mouse.down()
+  await p.mouse.move(original.x + 70, original.y + 100)
+  await p.keyboard.press('Escape')
+  await p.mouse.up()
+  expect(await a.boundingBox()).toEqual(original)
+  expect((await saved(p)).nodes[0].position).toEqual(after)
+})
+test('overview stays visible through pan, theme switch and zoom', async ({ page: p }) => {
+  const { grid } = await import('../bench/fixture.js')
+  const graph = grid(10000)
+  await p.setInputFiles('#import', {
+    name: 'grid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(graph)),
+  })
+  const overview = p.locator('#overview')
+  await expect(overview).toBeVisible()
+  const transform = () => overview.evaluate((el) => el.style.transform)
+  const before = await transform()
+  await drag(p, p.locator('#canvas'), 65, 20)
+  expect(await transform()).not.toBe(before)
+  const lit = () => overview.evaluate((el) => el.toDataURL().length)
+  expect(await lit()).toBeGreaterThan(5000)
+  await p.click('#theme')
+  await expect(overview).toBeVisible()
+  await p.click('#plus')
+  await p.click('#fit')
+  await p.screenshot({ path: '.cache/overview.png' })
+  await p.locator('#canvas').dblclick()
+  await expect(overview).toBeHidden()
+  await expect(p.locator('.node').first()).toBeVisible()
+})
+
+test('default canvas drag pans without moving or deselecting nodes, blank click clears', async ({
+  page: p,
+}) => {
+  const a = card(p, 1)
+  await p.click('#plus')
+  await a.click()
+  const before = await a.boundingBox()
+  const graph = await saved(p)
+  await p.mouse.move(640, 170)
+  await p.mouse.down()
+  await p.mouse.move(714, 218, { steps: 5 })
+  await expect(p.locator('#marquee')).toBeHidden()
+  await expect(p.locator('#canvas')).toHaveCSS('cursor', 'grabbing')
+  await p.mouse.up()
+  const after = await a.boundingBox()
+  expect(after.x - before.x).toBeCloseTo(74)
+  expect(after.y - before.y).toBeCloseTo(48)
+  await expect(a).toHaveClass(/selected/)
+  await expect(p.locator('#undo')).toBeDisabled()
+  expect(await saved(p)).toEqual(graph)
+  await p.mouse.click(640, 170)
+  await expect(p.locator('.node.selected')).toHaveCount(0)
+})
+
+test('Shift-drag selects an area without panning and adds to the selection', async ({ page: p }) => {
+  const a = await card(p, 1).boundingBox(),
+    b = await card(p, 2).boundingBox()
+  const world = p.locator('#world')
+  const before = await world.getAttribute('style')
+  await card(p, 4).click()
+  await p.keyboard.down('Shift')
+  await p.mouse.move(a.x - 16, a.y - 18)
+  await p.mouse.down()
+  await p.mouse.move(b.x + b.width + 14, b.y + b.height + 14, { steps: 5 })
+  await expect(p.locator('#marquee')).toBeVisible()
+  await p.mouse.up()
+  await p.keyboard.up('Shift')
+  await expect(p.locator('#marquee')).toBeHidden()
+  await expect(p.locator('.node.selected')).toHaveCount(3)
+  await expect(world).toHaveAttribute('style', before)
+})
+
+test('a single finger pans the empty canvas on mobile', async ({ page: p }) => {
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.reload()
+  const a = card(p, 1)
+  const before = await a.boundingBox()
+  const session = await p.context().newCDPSession(p)
+  const touch = (type, x, y) =>
+    session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] })
+  await touch('touchStart', 35, 300)
+  await touch('touchMove', 65, 340)
+  await touch('touchMove', 85, 370)
+  await touch('touchEnd')
+  const after = await a.boundingBox()
+  expect(after.x - before.x).toBeCloseTo(50)
+  expect(after.y - before.y).toBeCloseTo(70)
+  await expect(p.locator('#marquee')).toBeHidden()
+})

@@ -1,0 +1,82 @@
+namespace hemangion
+
+test "drag snaps by center and measures nearest gaps" {
+    let tree: [f64; 32] = [0.0; 32]
+    let out: [f64; 25] = [0.0; 25]
+    update(mut tree, 0, 0.0, 0.0, 200.0, 120.0)
+    update(mut tree, 1, 300.0, 30.0, 180.0, 140.0)
+    update(mut tree, 2, 600.0, 40.0, 200.0, 120.0)
+    rebuild(mut tree, 3)
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 20.0, 43.0, 0, 0, 2, 0.0, 5.0, 800.0, mut out)
+    assert out[0] == 20.0 && out[1] == 40.0
+    assert out[11] == 220.0 && out[12] == 300.0
+    design(tree, [1,1,0], 0, 0.0, 0.0, 480.0, 120.0, 2.0, 4.0, 0, 0, 2, 0.0, 5.0, 800.0, mut out)
+    assert out[0] == 2.0 && out[1] == 4.0
+    assert out[12] == 600.0
+    distance(tree, 2, 1, mut out)
+    assert out[0] == 600.0 && out[2] == 480.0
+    assert out[1] == out[3]
+    align(tree, [0,1,2], false, 4, 25.0, mut out)
+    assert out[1] == 225.0 && out[2] == 430.0
+}
+
+test "resize from top left maintains opposite corner and aspect" {
+    let tree: [f64; 8] = [0.0; 8]
+    let out: [f64; 25] = [0.0; 25]
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, -50.0, -4.0, -1, -1, 1, 0.0, -1.0, 800.0, mut out)
+    assert out[0] == -50.0 && out[1] == -30.0
+    assert out[2] == 250.0 && out[3] == 150.0
+    assert content(222.1, 300.0, 168.0) == 223.0
+    assert bend(-100.0, 10.0, 12.0) == 5.0
+    signal(-60.0, 100.0, 1.0, 2.0, mut out)
+    assert out[3] == -1.0 && out[1] == 3.0
+    signal(0.0, 100.0, 1.0, 2.0, mut out)
+    assert out[0] == 0.0
+}
+
+test "spacing magnets, axis lock, collision search and trend" {
+    let tree: [f64; 32] = [0.0; 32]
+    let out: [f64; 25] = [0.0; 25]
+    update(mut tree, 0, 0.0, 0.0, 200.0, 120.0)
+    update(mut tree, 1, 300.0, 0.0, 200.0, 120.0)
+    update(mut tree, 2, 600.0, 0.0, 200.0, 120.0)
+    rebuild(mut tree, 3)
+    design(tree, [], 1, 280.0, 1.0, 200.0, 120.0, 23.0, 4.0, 0, 0, 5, 0.0, 5.0, 800.0, mut out)
+    assert out[0] == 300.0 && out[1] == 1.0
+    assert out[24] == 1.0
+    place(tree, 0.0, 0.0, 200.0, 120.0, 10.0, mut out)
+    assert out[0] == 0.0 && out[1] == 130.0
+    let values: [f64; 3] = [5.0, 15.0, 10.0]
+    trend(mut values)
+    assert values[0] == 41.0 && values[1] == 3.0 && values[2] == 22.0
+}
+
+test "snap holds its original anchor across noisy neighbors and releases independently" {
+    let tree: [f64; 32] = [0.0; 32]
+    let out: [f64; 25] = [0.0; 25]
+    update(mut tree, 0, 0.0, 0.0, 200.0, 120.0)
+    update(mut tree, 1, 300.0, 200.0, 200.0, 120.0)
+    update(mut tree, 2, 306.0, 400.0, 200.0, 120.0)
+    rebuild(mut tree, 3)
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 298.0, 81.0, 0, 0, 0, 0.0, 5.0, 720.0, mut out)
+    assert out[0] == 300.0 && out[1] == 80.0
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 306.0, 87.0, 0, 0, 8, 0.0, 5.0, 720.0, mut out)
+    assert out[0] == 300.0 && out[1] == 80.0
+    assert out[5] == 1.0 && out[7] == 1.0
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 309.0, 86.0, 0, 0, 8, 0.0, 5.0, 720.0, mut out)
+    assert out[0] == 306.0 && out[1] == 80.0
+    assert out[5] == 2.0
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 315.0, 89.0, 0, 0, 8, 0.0, 5.0, 720.0, mut out)
+    assert out[5] < 0.0 && out[7] < 0.0
+    design(tree, [], 0, 0.0, 0.0, 200.0, 120.0, 313.0, 87.0, 0, 0, 8, 0.0, 5.0, 720.0, mut out)
+    assert out[0] == 313.0 && out[1] == 87.0
+}
+
+test "equally aligned edges keep the leading edge exact at fractional zoom" {
+    let tree: [f64; 16] = [0.0; 16]
+    let out: [f64; 25] = [0.0; 25]
+    update(mut tree, 0, 0.0, 0.0, 222.0, 122.0)
+    update(mut tree, 1, 314.0, 0.0, 222.0, 122.0)
+    design(tree, [], 0, 0.0, 0.0, 222.0, 122.0, 8.64, 0.96249, 0, 0, 0, 0.0, 5.0, 720.0, mut out)
+    assert out[1] == 0.0 && out[6] == 0.0
+}

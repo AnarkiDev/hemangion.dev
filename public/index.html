@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Resolve before CSS paints, including when a prior visit pinned the theme.
+      if (new URLSearchParams(location.search).has('demo')) {
+        document.documentElement.dataset.demo = ''
+        document.documentElement.dataset.theme = 'dark'
+      } else {
+        const preload = document.createElement('link')
+        Object.assign(preload, { rel: 'preload', as: 'fetch', href: '/hemangion.wasm', crossOrigin: '' })
+        document.head.append(preload)
+        try {
+          const mode = localStorage.getItem('hemangion.theme') ?? localStorage.getItem('plexus.theme')
+          if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode
+        } catch {}
+      }
+    </script>
+    <title>HEMANGION · Flow editor</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/ui.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/forms.css" />
+    <script defer src="/ui.js"></script>
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="a-page a-form-white">
+    <script>
+      if (
+        (document.documentElement.dataset.theme ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'
+      )
+        document.body.classList.replace('a-form-white', 'a-form-black')
+    </script>
+    <header>
+      <h1 class="a-display">
+        <a href="/hemangion.html" class="brand" aria-label="HEMANGION"
+          ><svg viewBox="0 0 129 116" aria-hidden="true">
+            <path
+              d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"
+            /></svg
+          ><span>HEMANGION</span></a
+        >
+      </h1>
+      <i class="divider"></i><span class="crumb">Workflows</span
+      ><span class="crumb" data-icon="ChevronRight"></span>
+      <button class="a-button ghost" id="project" aria-label="Workflow menu">
+        <strong></strong><span data-icon="ChevronDown"></span>
+      </button>
+      <div class="spacer"></div>
+      <span id="saved"><span data-icon="CloudCheck"></span><span>Saved</span></span>
+      <button
+        class="a-button ghost"
+        id="undo"
+        aria-label="Undo"
+        title="Undo (⌘Z)"
+        data-icon="Undo2"
+      ></button>
+      <button
+        class="a-button ghost"
+        id="redo"
+        aria-label="Redo"
+        title="Redo (⌘⇧Z)"
+        data-icon="Redo2"
+      ></button>
+      <i class="divider"></i>
+      <button id="export" class="a-button secondary" aria-label="Export" title="Export JSON">
+        <span data-icon="Download"></span><span>Export</span>
+      </button>
+      <button id="run" class="a-button primary"><span data-icon="Play"></span>Run flow</button>
+    </header>
+    <main id="canvas" aria-label="Flow canvas">
+      <canvas id="overview" hidden></canvas>
+      <div id="world">
+        <svg id="connections">
+          <defs>
+            <marker
+              id="tip-arrow"
+              viewBox="0 0 10 10"
+              refX="10"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path fill="context-stroke" d="M0 0 10 5 0 10 2 5Z" />
+            </marker>
+            <marker id="tip-dot" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5">
+              <circle fill="context-stroke" cx="5" cy="5" r="5" />
+            </marker>
+            <marker
+              id="tip-diamond"
+              viewBox="0 0 10 10"
+              refX="10"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path fill="context-stroke" d="M0 5 5 0 10 5 5 10Z" />
+            </marker>
+          </defs>
+          <g></g>
+          <path id="wire" />
+        </svg>
+        <div id="labels"></div>
+        <div id="cards"></div>
+      </div>
+      <div id="rulers" aria-hidden="true"></div>
+      <div id="marquee" hidden></div>
+    </main>
+    <nav class="float tools" aria-label="Editing">
+      <button
+        id="add"
+        class="a-button primary"
+        aria-label="Add node"
+        title="Add node (A)"
+        data-icon="Plus"
+      ></button>
+      <hr />
+      <button
+        class="a-button ghost"
+        id="select"
+        aria-pressed="true"
+        aria-label="Select"
+        title="Select (V) · Shift-drag to box-select"
+        data-icon="MousePointer2"
+      ></button>
+      <button
+        class="a-button ghost"
+        id="hand"
+        aria-pressed="false"
+        aria-label="Pan"
+        title="Pan (H)"
+        data-icon="Hand"
+      ></button>
+      <button
+        class="a-button ghost"
+        id="note"
+        aria-label="Add note"
+        title="Add note (N)"
+        data-icon="StickyNote"
+      ></button>
+      <hr />
+      <button
+        class="a-button ghost"
+        id="arrange"
+        aria-label="Auto layout"
+        title="Auto layout"
+        data-icon="Workflow"
+      ></button>
+      <button
+        class="a-button ghost"
+        id="settings"
+        aria-controls="menu"
+        aria-expanded="false"
+        aria-label="Canvas options"
+        title="Canvas options"
+        data-icon="SlidersHorizontal"
+      ></button>
+    </nav>
+    <div class="float zoom" role="group" aria-label="View controls">
+      <button
+        class="a-button ghost"
+        id="minus"
+        data-icon="Minus"
+        aria-label="Zoom out"
+        title="Zoom out (−)"
+      ></button>
+      <button class="a-button ghost" id="percent" title="Reset zoom (1)"></button>
+      <button
+        class="a-button ghost"
+        id="plus"
+        data-icon="Plus"
+        aria-label="Zoom in"
+        title="Zoom in (+)"
+      ></button>
+      <i class="divider"></i>
+      <button
+        class="a-button ghost"
+        id="fit"
+        data-icon="Scan"
+        aria-label="Fit view"
+        title="Fit view (F)"
+      ></button>
+      <button
+        class="a-button ghost"
+        id="map"
+        data-icon="Map"
+        aria-label="Toggle minimap"
+        title="Toggle minimap"
+      ></button>
+      <i class="divider"></i>
+      <button
+        class="a-button ghost"
+        id="themes"
+        data-icon="Palette"
+        aria-label="Editor themes"
+        title="Editor themes (T)"
+        aria-controls="menu"
+        aria-expanded="false"
+      ></button>
+      <button class="a-button ghost" id="theme" aria-label="Toggle dark mode"></button>
+    </div>
+    <div id="mini" class="float"><canvas width="400" height="232" aria-label="Minimap"></canvas></div>
+    <button
+      class="float a-button secondary"
+      id="help"
+      aria-label="Keyboard shortcuts"
+      title="Keyboard shortcuts (?)"
+      data-icon="CircleHelp"
+    ></button>
+    <div id="menu" class="float" hidden></div>
+    <dialog class="a-modal" id="editor-dialog" aria-labelledby="dialog-title"></dialog>
+    <label class="a-field" hidden
+      >Import workflow<input type="file" id="import" accept=".json,application/json"
+    /></label>
+    <div id="toast" class="float a-notice" role="status" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

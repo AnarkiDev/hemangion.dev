@@ -1,0 +1,5 @@
+Package {
+    name: "hemangion"
+    toolchain: "0.0.24"
+    ffi: Ffi { symbols: ["px_*"] }
+}

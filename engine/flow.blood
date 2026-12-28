@@ -1,0 +1,130 @@
+namespace hemangion
+
+/// Stable application IDs are independent of dense slots used by the renderer.
+@derive(Copy)
+pub struct Node {
+    pub id: u64
+    pub x: f64
+    pub y: f64
+    pub width: f64 = 222.0
+    pub height: f64 = 122.0
+}
+
+@derive(Copy)
+pub struct Edge {
+    pub id: u64
+    pub source: u64
+    pub target: u64
+}
+
+@derive(Copy)
+pub enum Error { Duplicate, Missing, InvalidSize, Capacity, Cycle }
+
+/// Owns the geometry and connection indexes. Store application payloads by ID.
+pub struct Flow {
+    priv nodes: Vec<Node>
+    priv edges: Vec<Edge>
+    priv slots: Map<u64, u32>
+    priv tree: Vec<f64>
+    priv rows: Vec<u32>
+}
+
+priv fn valid(n: Node) -> bool {
+    n.width > 0.0 && n.height > 0.0 && n.width < 1.0e15 && n.height < 1.0e15 &&
+        n.x > -1.0e15 && n.x < 1.0e15 && n.y > -1.0e15 && n.y < 1.0e15
+}
+
+pub fn Flow.new(move nodes: Vec<Node>, move edges: Vec<Edge>) -> Flow fails { Error } {
+    let n = nodes.len()
+    let size = 3 * row_size(n, edges.len())
+    if size > 4294967295 { fail .Capacity }
+    let slots: Map<u64, u32> = Map.new()
+    let capacity: u64 = 1
+    while capacity < n { capacity *= 2 }
+    let tree = Vec.filled<f64>(8 * capacity, 0.0)
+    for i in 0..n {
+        let v = nodes[i]
+        if slots.contains(v.id) { fail .Duplicate }
+        if !valid(v) { fail .InvalidSize }
+        slots.insert(v.id, i.to_u32())
+        let p = (capacity + i) * 4
+        tree[p] = v.x
+        tree[p + 1] = v.y
+        tree[p + 2] = v.x + v.width
+        tree[p + 3] = v.y + v.height
+    }
+    rebuild(mut tree.slice_mut(0, capacity * 8), n.to_u32())
+    let ids: Set<u64> = Set.new()
+    let links: Vec<u32> = []
+    for edge in edges {
+        if !ids.insert(edge.id) { fail .Duplicate }
+        let .Some(a) = slots.lookup(edge.source) else { fail .Missing }
+        let .Some(b) = slots.lookup(edge.target) else { fail .Missing }
+        links.push(a)
+        links.push(b)
+    }
+    let rows = Vec.filled<u32>(size, 0)
+    if !build_index(n.to_u32(), links, mut rows.slice_mut(0, size)) { fail .Capacity }
+    Flow { nodes, edges, slots, tree, rows }
+}
+
+pub fn Flow.node(f: Flow, id: u64) -> Option<Node> {
+    let .Some(i) = f.slots.lookup(id) else { return .None }
+    .Some(f.nodes[i.to_u64()])
+}
+
+pub fn Flow.put(mut f: Flow, v: Node) fails { Error } {
+    let .Some(i) = f.slots.lookup(v.id) else { fail .Missing }
+    if !valid(v) { fail .InvalidSize }
+    let len = f.tree.len()
+    update(mut f.tree.slice_mut(0, len), i, v.x, v.y, v.width, v.height)
+    f.nodes[i.to_u64()] = v
+}
+
+pub fn Flow.bounds(f: Flow) -> Option<Rect> {
+    if f.nodes.is_empty() { return .None }
+    .Some(Rect { x: f.tree[4], y: f.tree[5], right: f.tree[6], bottom: f.tree[7] })
+}
+
+priv fn adjacent_ids(f: Flow, id: u64, mode: u64) -> Vec<u64> {
+    let .Some(i) = f.slots.lookup(id) else { return [] }
+    let p = mode * (f.rows.len() / 3) + i.to_u64()
+    let start = f.rows[p].to_u64()
+    let end = f.rows[p + 1].to_u64()
+    let ids = Vec.with_capacity<u64>(end - start)
+    for j in start..end {
+        if j == start || f.rows[j] != f.rows[j - 1] {
+            let k = f.rows[j].to_u64()
+            ids.push(if mode == 2 { f.edges[k].id } else { f.nodes[k].id })
+        }
+    }
+    ids
+}
+
+pub fn Flow.outgoers(f: Flow, id: u64) -> Vec<u64> { adjacent_ids(f, id, 0) }
+pub fn Flow.incomers(f: Flow, id: u64) -> Vec<u64> { adjacent_ids(f, id, 1) }
+pub fn Flow.incident(f: Flow, id: u64) -> Vec<u64> { adjacent_ids(f, id, 2) }
+
+pub fn Flow.visible(f: Flow, r: Rect, partial: bool) -> Vec<u64> {
+    let result: Vec<u64> = []
+    let _ = walk_visible(f.tree, r, partial, f.nodes.len()) { _i, id => result.push(f.nodes[id].id) }
+    result
+}
+
+pub fn Flow.arrange(mut f: Flow, vertical: bool, gap: f64, spacing: f64) fails { Error } {
+    let n = f.nodes.len()
+    let scratch = Vec.filled<u32>(n * 3, 0)
+    if order(n.to_u32(), f.rows, mut scratch.slice_mut(0, n * 3)).to_u64() != n { fail .Cycle }
+    if !(gap >= 0.0 && gap < 1.0e15 && spacing >= 0.0 && spacing < 1.0e15) { fail .InvalidSize }
+    let xy = Vec.filled<f64>(n * 2, 0.0)
+    layout(f.tree, scratch.view_of()[n..n * 2], vertical, gap, spacing, mut xy.slice_mut(0, n * 2))
+    for value in xy {
+        if !(value > -1.0e15 && value < 1.0e15) { fail .InvalidSize }
+    }
+    let len = f.tree.len()
+    relocate(mut f.tree.slice_mut(0, len), xy)
+    for i in 0..n {
+        let v = f.nodes[i]
+        f.nodes[i] = Node { x: xy[2 * i], y: xy[2 * i + 1], ..v }
+    }
+}

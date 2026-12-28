@@ -1,0 +1,385 @@
+{
+  "chromium": "161.0.8219.4",
+  "medians": [
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 6.645,
+      "TaskDuration": 50.861999999999995,
+      "LayoutDuration": 1.125,
+      "RecalcStyleDuration": 1.8010000000000002,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 5.057999999999999,
+      "TaskDuration": 37.776,
+      "LayoutDuration": 0.655,
+      "RecalcStyleDuration": 4.754,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.4200000000000013,
+      "TaskDuration": 20.332000000000015,
+      "LayoutDuration": 1.835,
+      "RecalcStyleDuration": 1.9450000000000005,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 19.59,
+      "TaskDuration": 51.254000000000005,
+      "LayoutDuration": 1.0839999999999999,
+      "RecalcStyleDuration": 1.789,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 5.389000000000001,
+      "TaskDuration": 43.20700000000001,
+      "LayoutDuration": 0.7200000000000002,
+      "RecalcStyleDuration": 4.923,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 4.0539999999999985,
+      "TaskDuration": 24.35799999999999,
+      "LayoutDuration": 2.1860000000000004,
+      "RecalcStyleDuration": 2.3360000000000003,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 3.972999999999997,
+      "TaskDuration": 35.01700000000002,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 3.079,
+      "LayoutCount": 0
+    }
+  ],
+  "runs": [
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 7.539,
+      "TaskDuration": 52.974000000000004,
+      "LayoutDuration": 1.1969999999999998,
+      "RecalcStyleDuration": 1.833,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 4.958,
+      "TaskDuration": 35.776,
+      "LayoutDuration": 0.608,
+      "RecalcStyleDuration": 4.711999999999999,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.3970000000000025,
+      "TaskDuration": 20.417999999999992,
+      "LayoutDuration": 1.8729999999999998,
+      "RecalcStyleDuration": 1.974,
+      "LayoutCount": 10
+    },
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 6.455000000000001,
+      "TaskDuration": 32.485,
+      "LayoutDuration": 1.125,
+      "RecalcStyleDuration": 1.929,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 5.463000000000001,
+      "TaskDuration": 39.023,
+      "LayoutDuration": 0.7330000000000001,
+      "RecalcStyleDuration": 4.97,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.484000000000001,
+      "TaskDuration": 20.332000000000015,
+      "LayoutDuration": 1.835,
+      "RecalcStyleDuration": 1.9450000000000005,
+      "LayoutCount": 10
+    },
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 6.645,
+      "TaskDuration": 52.806,
+      "LayoutDuration": 1.099,
+      "RecalcStyleDuration": 1.768,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 4.955,
+      "TaskDuration": 36.074999999999996,
+      "LayoutDuration": 0.5890000000000001,
+      "RecalcStyleDuration": 4.5760000000000005,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.4200000000000013,
+      "TaskDuration": 20.005999999999997,
+      "LayoutDuration": 1.775,
+      "RecalcStyleDuration": 1.9430000000000012,
+      "LayoutCount": 10
+    },
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 7.051,
+      "TaskDuration": 50.861999999999995,
+      "LayoutDuration": 1.15,
+      "RecalcStyleDuration": 1.8010000000000002,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 5.057999999999999,
+      "TaskDuration": 37.776,
+      "LayoutDuration": 0.6679999999999999,
+      "RecalcStyleDuration": 4.754,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.4140000000000006,
+      "TaskDuration": 20.393000000000008,
+      "LayoutDuration": 1.801,
+      "RecalcStyleDuration": 2.033,
+      "LayoutCount": 10
+    },
+    {
+      "n": 1000,
+      "action": "drag",
+      "ScriptDuration": 5.977,
+      "TaskDuration": 29.764,
+      "LayoutDuration": 1.052,
+      "RecalcStyleDuration": 1.6969999999999998,
+      "LayoutCount": 30
+    },
+    {
+      "n": 1000,
+      "action": "pan",
+      "ScriptDuration": 6.154,
+      "TaskDuration": 41.812000000000005,
+      "LayoutDuration": 0.655,
+      "RecalcStyleDuration": 4.93,
+      "LayoutCount": 4
+    },
+    {
+      "n": 1000,
+      "action": "zoom",
+      "ScriptDuration": 3.501999999999998,
+      "TaskDuration": 20.198999999999995,
+      "LayoutDuration": 1.8460000000000003,
+      "RecalcStyleDuration": 1.9310000000000005,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 17.785,
+      "TaskDuration": 64.102,
+      "LayoutDuration": 1.0790000000000002,
+      "RecalcStyleDuration": 1.7510000000000001,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 5.814,
+      "TaskDuration": 44.794,
+      "LayoutDuration": 0.6179999999999999,
+      "RecalcStyleDuration": 4.923,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 5.667999999999999,
+      "TaskDuration": 28.579999999999995,
+      "LayoutDuration": 2.524,
+      "RecalcStyleDuration": 2.6549999999999994,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 4.734000000000002,
+      "TaskDuration": 38.684,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 3.535,
+      "LayoutCount": 0
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 19.59,
+      "TaskDuration": 51.254000000000005,
+      "LayoutDuration": 1.3110000000000002,
+      "RecalcStyleDuration": 2.101,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 6.3870000000000005,
+      "TaskDuration": 48.59999999999999,
+      "LayoutDuration": 0.7759999999999998,
+      "RecalcStyleDuration": 5.4350000000000005,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 4.934999999999999,
+      "TaskDuration": 26.957000000000008,
+      "LayoutDuration": 2.6609999999999996,
+      "RecalcStyleDuration": 2.458,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 4.160999999999998,
+      "TaskDuration": 35.45299999999998,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 3.162,
+      "LayoutCount": 0
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 20.011000000000003,
+      "TaskDuration": 46.631,
+      "LayoutDuration": 1.0839999999999999,
+      "RecalcStyleDuration": 1.789,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 5.083000000000001,
+      "TaskDuration": 41.14200000000001,
+      "LayoutDuration": 0.7200000000000002,
+      "RecalcStyleDuration": 4.594,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 3.8189999999999995,
+      "TaskDuration": 22.065000000000015,
+      "LayoutDuration": 1.9320000000000002,
+      "RecalcStyleDuration": 1.907999999999999,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 3.972999999999997,
+      "TaskDuration": 35.01700000000002,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 3.0760000000000005,
+      "LayoutCount": 0
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 22.096,
+      "TaskDuration": 79.262,
+      "LayoutDuration": 1.213,
+      "RecalcStyleDuration": 1.9729999999999999,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 5.215999999999998,
+      "TaskDuration": 42.78400000000001,
+      "LayoutDuration": 1.245,
+      "RecalcStyleDuration": 4.931,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 4.0539999999999985,
+      "TaskDuration": 23.27399999999999,
+      "LayoutDuration": 1.987,
+      "RecalcStyleDuration": 1.9640000000000004,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 3.933000000000006,
+      "TaskDuration": 32.20900000000002,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 3.079,
+      "LayoutCount": 0
+    },
+    {
+      "n": 10000,
+      "action": "drag",
+      "ScriptDuration": 19.516,
+      "TaskDuration": 47.33899999999999,
+      "LayoutDuration": 1.078,
+      "RecalcStyleDuration": 1.668,
+      "LayoutCount": 30
+    },
+    {
+      "n": 10000,
+      "action": "pan",
+      "ScriptDuration": 5.389000000000001,
+      "TaskDuration": 43.20700000000001,
+      "LayoutDuration": 0.704,
+      "RecalcStyleDuration": 4.818,
+      "LayoutCount": 4
+    },
+    {
+      "n": 10000,
+      "action": "zoom",
+      "ScriptDuration": 3.8469999999999995,
+      "TaskDuration": 24.35799999999999,
+      "LayoutDuration": 2.1860000000000004,
+      "RecalcStyleDuration": 2.3360000000000003,
+      "LayoutCount": 10
+    },
+    {
+      "n": 10000,
+      "action": "overview",
+      "ScriptDuration": 3.5099999999999993,
+      "TaskDuration": 30.25,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 2.7189999999999994,
+      "LayoutCount": 0
+    }
+  ]
+}

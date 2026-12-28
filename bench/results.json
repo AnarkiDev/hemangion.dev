@@ -1,0 +1,1016 @@
+{
+  "info": {
+    "cpu": "Apple M5 Pro",
+    "platform": "darwin arm64 25.6.0",
+    "node": "v26.8.1",
+    "blood": "blood 0.0.24 (store vintage #e480e909)",
+    "wasmBytes": 51486,
+    "commit": "69efc8ec49fd8521326898377a568ece0870da7b"
+  },
+  "system": [
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Rebuild indexes",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 4.537759765625038,
+        "p90Us": 8.605793945312524,
+        "batch": 1024
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Outgoers",
+      "xyflow": {
+        "medianUs": 0.5647786865234372,
+        "p90Us": 0.6301828613281268,
+        "batch": 8192
+      },
+      "blood": {
+        "medianUs": 0.01450347900390633,
+        "p90Us": 0.015210309982299905,
+        "batch": 524288
+      },
+      "ratio": 38.94091109942112
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Incomers",
+      "xyflow": {
+        "medianUs": 0.5713653564453219,
+        "p90Us": 0.5991668701171848,
+        "batch": 8192
+      },
+      "blood": {
+        "medianUs": 0.015508493423462043,
+        "p90Us": 0.016406774520874145,
+        "batch": 524288
+      },
+      "ratio": 36.8420929644224
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Incident edges",
+      "xyflow": {
+        "medianUs": 2.1822509765624942,
+        "p90Us": 2.321939941406226,
+        "batch": 2048
+      },
+      "blood": {
+        "medianUs": 0.017720859527587923,
+        "p90Us": 0.018527030944824347,
+        "batch": 524288
+      },
+      "ratio": 123.14588765658658
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Bounds",
+      "xyflow": {
+        "medianUs": 1.292892456054684,
+        "p90Us": 1.3101806640624936,
+        "batch": 8192
+      },
+      "blood": {
+        "medianUs": 0.007727940559387227,
+        "p90Us": 0.008170327186584518,
+        "batch": 1048576
+      },
+      "ratio": 167.30103526536462
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Visible nodes",
+      "xyflow": {
+        "medianUs": 0.5862274169921855,
+        "p90Us": 0.6049957275390538,
+        "batch": 16384
+      },
+      "blood": {
+        "medianUs": 0.12016995239257783,
+        "p90Us": 0.12148156738281402,
+        "batch": 65536
+      },
+      "ratio": 4.8783194577382
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Fit incl. bounds",
+      "xyflow": {
+        "medianUs": 1.3646140136718832,
+        "p90Us": 1.51288867187499,
+        "batch": 4096
+      },
+      "blood": {
+        "medianUs": 0.016601722717285092,
+        "p90Us": 0.01731761360168442,
+        "batch": 524288
+      },
+      "ratio": 82.19713320781452
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Fit known bounds",
+      "xyflow": {
+        "medianUs": 0.02265055847167942,
+        "p90Us": 0.025416851043701116,
+        "batch": 262144
+      },
+      "blood": {
+        "medianUs": 0.013896226882934536,
+        "p90Us": 0.01481032371520967,
+        "batch": 524288
+      },
+      "ratio": 1.6299790340567746
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Project",
+      "xyflow": {
+        "medianUs": 0.010422548294067432,
+        "p90Us": 0.010784944534301911,
+        "batch": 1048576
+      },
+      "blood": {
+        "medianUs": 0.0100350379943848,
+        "p90Us": 0.011542558670044056,
+        "batch": 524288
+      },
+      "ratio": 1.0386157282014743
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Bézier path",
+      "xyflow": {
+        "medianUs": 0.11013095092773928,
+        "p90Us": 0.11790466308593886,
+        "batch": 65536
+      },
+      "blood": {
+        "medianUs": 0.09390385437011567,
+        "p90Us": 0.1632582397460905,
+        "batch": 65536
+      },
+      "ratio": 1.172805436650828
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Topological order",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 0.6962940673828077,
+        "p90Us": 0.847483398437543,
+        "batch": 8192
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Move one node in place",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 0.03562418746948237,
+        "p90Us": 0.04109923171997064,
+        "batch": 262144
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100,
+      "edges": 180,
+      "name": "Layered layout",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 2.3907470703126155,
+        "p90Us": 2.8455605468751255,
+        "batch": 2048
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Rebuild indexes",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 54.951812500000585,
+        "p90Us": 82.57812499999773,
+        "batch": 64
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Outgoers",
+      "xyflow": {
+        "medianUs": 16.305908203125163,
+        "p90Us": 16.99031445312471,
+        "batch": 512
+      },
+      "blood": {
+        "medianUs": 0.03788375854492376,
+        "p90Us": 0.041968345642091204,
+        "batch": 131072
+      },
+      "ratio": 430.4194945121166
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Incomers",
+      "xyflow": {
+        "medianUs": 13.224365234375313,
+        "p90Us": 14.033447265624943,
+        "batch": 512
+      },
+      "blood": {
+        "medianUs": 0.04359944915771283,
+        "p90Us": 0.04989179229736296,
+        "batch": 131072
+      },
+      "ratio": 303.31496130922784
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Incident edges",
+      "xyflow": {
+        "medianUs": 18.78922656250026,
+        "p90Us": 21.44107812499918,
+        "batch": 256
+      },
+      "blood": {
+        "medianUs": 0.04176871490478573,
+        "p90Us": 0.04723072052002092,
+        "batch": 131072
+      },
+      "ratio": 449.83970910600004
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Bounds",
+      "xyflow": {
+        "medianUs": 14.393066406250377,
+        "p90Us": 15.27034570312491,
+        "batch": 512
+      },
+      "blood": {
+        "medianUs": 0.00927877426147453,
+        "p90Us": 0.009391109466552663,
+        "batch": 1048576
+      },
+      "ratio": 1551.1818695719744
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Visible nodes",
+      "xyflow": {
+        "medianUs": 5.922566406250329,
+        "p90Us": 6.19230078124966,
+        "batch": 1024
+      },
+      "blood": {
+        "medianUs": 0.19420114135741684,
+        "p90Us": 0.20694351196288985,
+        "batch": 32768
+      },
+      "ratio": 30.497073111172718
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Fit incl. bounds",
+      "xyflow": {
+        "medianUs": 12.591960937499813,
+        "p90Us": 12.738117187500286,
+        "batch": 512
+      },
+      "blood": {
+        "medianUs": 0.021491687774658624,
+        "p90Us": 0.02182610702514652,
+        "batch": 262144
+      },
+      "ratio": 585.8991192095813
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Fit known bounds",
+      "xyflow": {
+        "medianUs": 0.023126602172851562,
+        "p90Us": 0.025926269531248783,
+        "batch": 262144
+      },
+      "blood": {
+        "medianUs": 0.018488883972167698,
+        "p90Us": 0.01910591125488248,
+        "batch": 524288
+      },
+      "ratio": 1.250838190540071
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Project",
+      "xyflow": {
+        "medianUs": 0.008731047630309956,
+        "p90Us": 0.009344339370727806,
+        "batch": 1048576
+      },
+      "blood": {
+        "medianUs": 0.01679309272766081,
+        "p90Us": 0.017947832107544255,
+        "batch": 524288
+      },
+      "ratio": 0.5199189793032332
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Bézier path",
+      "xyflow": {
+        "medianUs": 0.07253265380859422,
+        "p90Us": 0.07432174682617254,
+        "batch": 131072
+      },
+      "blood": {
+        "medianUs": 0.06946118164062598,
+        "p90Us": 0.07050355529784891,
+        "batch": 131072
+      },
+      "ratio": 1.0442185418592393
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Topological order",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 5.789469726562579,
+        "p90Us": 6.050292968749815,
+        "batch": 1024
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Move one node in place",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 0.039276123046876055,
+        "p90Us": 0.040082298278808215,
+        "batch": 131072
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 1000,
+      "edges": 1936,
+      "name": "Layered layout",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 15.985839843750682,
+        "p90Us": 16.537597656249403,
+        "batch": 512
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Rebuild indexes",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 727.2707500000024,
+        "p90Us": 888.5468750000882,
+        "batch": 8
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Outgoers",
+      "xyflow": {
+        "medianUs": 127.21550000000548,
+        "p90Us": 132.61132812499454,
+        "batch": 64
+      },
+      "blood": {
+        "medianUs": 0.05308628082275474,
+        "p90Us": 0.06522560119628928,
+        "batch": 131072
+      },
+      "ratio": 2396.391271499212
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Incomers",
+      "xyflow": {
+        "medianUs": 133.28124999999602,
+        "p90Us": 138.02670312499288,
+        "batch": 64
+      },
+      "blood": {
+        "medianUs": 0.0485877990722694,
+        "p90Us": 0.05983448028564625,
+        "batch": 131072
+      },
+      "ratio": 2743.1012012244832
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Incident edges",
+      "xyflow": {
+        "medianUs": 183.597656250015,
+        "p90Us": 188.62890625001683,
+        "batch": 32
+      },
+      "blood": {
+        "medianUs": 0.05277252197265908,
+        "p90Us": 0.05481751251220496,
+        "batch": 131072
+      },
+      "ratio": 3479.038889692161
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Bounds",
+      "xyflow": {
+        "medianUs": 131.31250000000705,
+        "p90Us": 144.92318750001232,
+        "batch": 32
+      },
+      "blood": {
+        "medianUs": 0.008691866874695198,
+        "p90Us": 0.00883734226226826,
+        "batch": 1048576
+      },
+      "ratio": 15107.513942982687
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Visible nodes",
+      "xyflow": {
+        "medianUs": 63.40364843750024,
+        "p90Us": 67.61491406249576,
+        "batch": 128
+      },
+      "blood": {
+        "medianUs": 0.41762292480473917,
+        "p90Us": 0.47439318847652956,
+        "batch": 16384
+      },
+      "ratio": 151.82032563740316
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Fit incl. bounds",
+      "xyflow": {
+        "medianUs": 126.51301562499384,
+        "p90Us": 133.4680937499968,
+        "batch": 64
+      },
+      "blood": {
+        "medianUs": 0.021149475097657217,
+        "p90Us": 0.021397747039793996,
+        "batch": 262144
+      },
+      "ratio": 5981.851324480768
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Fit known bounds",
+      "xyflow": {
+        "medianUs": 0.02095651626586939,
+        "p90Us": 0.022477466583251116,
+        "batch": 262144
+      },
+      "blood": {
+        "medianUs": 0.01914024353027316,
+        "p90Us": 0.021220127105711986,
+        "batch": 524288
+      },
+      "ratio": 1.094892874937747
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Project",
+      "xyflow": {
+        "medianUs": 0.009201844215393253,
+        "p90Us": 0.009597340583800823,
+        "batch": 1048576
+      },
+      "blood": {
+        "medianUs": 0.017696937561036824,
+        "p90Us": 0.018316587448118787,
+        "batch": 524288
+      },
+      "ratio": 0.5199681687103233
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Bézier path",
+      "xyflow": {
+        "medianUs": 0.07935523986815629,
+        "p90Us": 0.08774884033202479,
+        "batch": 65536
+      },
+      "blood": {
+        "medianUs": 0.06960805511474488,
+        "p90Us": 0.07689889526367455,
+        "batch": 131072
+      },
+      "ratio": 1.1400295517141477
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Topological order",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 54.989257812493975,
+        "p90Us": 56.16732031250393,
+        "batch": 128
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Move one node in place",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 0.041213668823245064,
+        "p90Us": 0.045414604187006546,
+        "batch": 131072
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 10000,
+      "edges": 19800,
+      "name": "Layered layout",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 183.38149999999587,
+        "p90Us": 187.9231562500081,
+        "batch": 32
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Rebuild indexes",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 8186.916999999994,
+        "p90Us": 9079.665999999634,
+        "batch": 1
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Outgoers",
+      "xyflow": {
+        "medianUs": 1735.4272499999297,
+        "p90Us": 2028.2397500000116,
+        "batch": 4
+      },
+      "blood": {
+        "medianUs": 0.254810333251948,
+        "p90Us": 0.2619400024413965,
+        "batch": 32768
+      },
+      "ratio": 6810.662769645204
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Incomers",
+      "xyflow": {
+        "medianUs": 1750.5624999998872,
+        "p90Us": 2539.822749999985,
+        "batch": 4
+      },
+      "blood": {
+        "medianUs": 0.25112915039060546,
+        "p90Us": 0.3485107421875022,
+        "batch": 16384
+      },
+      "ratio": 6970.765828168765
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Incident edges",
+      "xyflow": {
+        "medianUs": 2641.7295000001104,
+        "p90Us": 2700.3749999998945,
+        "batch": 2
+      },
+      "blood": {
+        "medianUs": 0.34062957763669743,
+        "p90Us": 0.39250439453125674,
+        "batch": 16384
+      },
+      "ratio": 7755.431922056043
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Bounds",
+      "xyflow": {
+        "medianUs": 1264.7917500000858,
+        "p90Us": 1381.49999999996,
+        "batch": 4
+      },
+      "blood": {
+        "medianUs": 0.008792917251586839,
+        "p90Us": 0.008985718727111229,
+        "batch": 1048576
+      },
+      "ratio": 143842.107665898
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Visible nodes",
+      "xyflow": {
+        "medianUs": 1084.869749999939,
+        "p90Us": 1317.9375000000846,
+        "batch": 8
+      },
+      "blood": {
+        "medianUs": 0.9076791992187472,
+        "p90Us": 0.9684396972655662,
+        "batch": 8192
+      },
+      "ratio": 1195.2127479991855
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Fit incl. bounds",
+      "xyflow": {
+        "medianUs": 1274.3335000000116,
+        "p90Us": 1333.4477500000048,
+        "batch": 4
+      },
+      "blood": {
+        "medianUs": 0.021675266265869242,
+        "p90Us": 0.023103397369387407,
+        "batch": 262144
+      },
+      "ratio": 58792.05747089848
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Fit known bounds",
+      "xyflow": {
+        "medianUs": 0.022758483886720082,
+        "p90Us": 0.024379409790036694,
+        "batch": 262144
+      },
+      "blood": {
+        "medianUs": 0.01924912261962869,
+        "p90Us": 0.019799392700196178,
+        "batch": 262144
+      },
+      "ratio": 1.182312790896393
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Project",
+      "xyflow": {
+        "medianUs": 0.008820056915282912,
+        "p90Us": 0.008958856582641506,
+        "batch": 1048576
+      },
+      "blood": {
+        "medianUs": 0.016657987594603102,
+        "p90Us": 0.016959428787231834,
+        "batch": 524288
+      },
+      "ratio": 0.529479138172756
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Bézier path",
+      "xyflow": {
+        "medianUs": 0.06983915710449817,
+        "p90Us": 0.07316621398925638,
+        "batch": 131072
+      },
+      "blood": {
+        "medianUs": 0.0649887695312601,
+        "p90Us": 0.06690661621093497,
+        "batch": 131072
+      },
+      "ratio": 1.0746342423194366
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Topological order",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 793.7916250000399,
+        "p90Us": 876.6927500000747,
+        "batch": 8
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Move one node in place",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 0.07373301696778078,
+        "p90Us": 0.07825088500976185,
+        "batch": 131072
+      },
+      "ratio": null
+    },
+    {
+      "nodes": 100000,
+      "edges": 199367,
+      "name": "Layered layout",
+      "xyflow": null,
+      "blood": {
+        "medianUs": 2818.457999999737,
+        "p90Us": 4701.082999999926,
+        "batch": 1
+      },
+      "ratio": null
+    }
+  ],
+  "browser": {
+    "chromium": "161.0.8219.4",
+    "results": [
+      {
+        "n": 100,
+        "plexus": [
+          {
+            "readyMs": 44.200000286102295,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.0133750000005,
+            "p95FrameMs": 16.90000009536743
+          },
+          {
+            "readyMs": 39.90000009536743,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.0890839999993,
+            "p95FrameMs": 16.799999713897705
+          },
+          {
+            "readyMs": 33.80000019073486,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 547.7005419999987,
+            "p95FrameMs": 16.90000009536743
+          },
+          {
+            "readyMs": 103.59999990463257,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 534.3989590000001,
+            "p95FrameMs": 16.90000009536743
+          },
+          {
+            "readyMs": 35.60000038146973,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 517.6055420000012,
+            "p95FrameMs": 16.800000190734863
+          }
+        ],
+        "react": [
+          {
+            "readyMs": 73.7000002861023,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.5948329999992,
+            "p95FrameMs": 16.90000009536743
+          },
+          {
+            "readyMs": 65.2000002861023,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 528.1289579999993,
+            "p95FrameMs": 17.699999809265137
+          },
+          {
+            "readyMs": 81,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 536.7889159999995,
+            "p95FrameMs": 17.300000190734863
+          },
+          {
+            "readyMs": 74.90000009536743,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 519.4333750000005,
+            "p95FrameMs": 17
+          },
+          {
+            "readyMs": 75,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.2794169999997,
+            "p95FrameMs": 16.90000009536743
+          }
+        ]
+      },
+      {
+        "n": 1000,
+        "plexus": [
+          {
+            "readyMs": 44.59999990463257,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 519.498540999999,
+            "p95FrameMs": 16.800000190734863
+          },
+          {
+            "readyMs": 36.40000009536743,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.6965000000018,
+            "p95FrameMs": 16.800000190734863
+          },
+          {
+            "readyMs": 36.39999961853027,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.193124999998,
+            "p95FrameMs": 17.299999713897705
+          },
+          {
+            "readyMs": 42.10000038146973,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 519.229083000002,
+            "p95FrameMs": 17.5
+          },
+          {
+            "readyMs": 38.19999980926514,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 520.393541999998,
+            "p95FrameMs": 17.5
+          }
+        ],
+        "react": [
+          {
+            "readyMs": 98.10000038146973,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.5740000000005,
+            "p95FrameMs": 16.90000009536743
+          },
+          {
+            "readyMs": 103.40000009536743,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.7966669999987,
+            "p95FrameMs": 17
+          },
+          {
+            "readyMs": 110,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.341290999997,
+            "p95FrameMs": 17.5
+          },
+          {
+            "readyMs": 110,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.4985840000008,
+            "p95FrameMs": 17.59999990463257
+          },
+          {
+            "readyMs": 86.7999997138977,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 518.4656250000007,
+            "p95FrameMs": 17.5
+          }
+        ]
+      },
+      {
+        "n": 10000,
+        "plexus": [
+          {
+            "readyMs": 127.30000019073486,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 529.7608330000003,
+            "p95FrameMs": 17.59999990463257
+          },
+          {
+            "readyMs": 130.7000002861023,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 530.7702500000014,
+            "p95FrameMs": 17.59999990463257
+          },
+          {
+            "readyMs": 129.69999980926514,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 534.3816660000011,
+            "p95FrameMs": 17.5
+          },
+          {
+            "readyMs": 125.60000038146973,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 530.5812919999989,
+            "p95FrameMs": 17.300000190734863
+          },
+          {
+            "readyMs": 140.30000019073486,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 529.6747920000016,
+            "p95FrameMs": 17.59999990463257
+          }
+        ],
+        "react": [
+          {
+            "readyMs": 1027.9000000953674,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 522.9034589999974,
+            "p95FrameMs": 17.800000190734863
+          },
+          {
+            "readyMs": 1010.2000002861023,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 524.4225000000006,
+            "p95FrameMs": 17.399999618530273
+          },
+          {
+            "readyMs": 1023.5999999046326,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 523.9418340000011,
+            "p95FrameMs": 17.59999990463257
+          },
+          {
+            "readyMs": 1007.6999998092651,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 522.3487920000007,
+            "p95FrameMs": 18
+          },
+          {
+            "readyMs": 1010.1999998092651,
+            "nodes": 20,
+            "edges": 40,
+            "dragMs": 525.1195000000007,
+            "p95FrameMs": 18.09999990463257
+          }
+        ]
+      }
+    ]
+  }
+}

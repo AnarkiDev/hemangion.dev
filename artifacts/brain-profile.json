@@ -1,0 +1,59 @@
+{
+  "chromium": "161.0.8219.4",
+  "runs": [
+    {
+      "width": 375,
+      "height": 812,
+      "mode": "signals",
+      "meanFps": 59.994000591358656,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 17,
+      "samples": 120
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "mode": "pan",
+      "meanFps": 59.99400060566091,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 17,
+      "samples": 120
+    },
+    {
+      "width": 852,
+      "height": 854,
+      "mode": "signals",
+      "meanFps": 60.009001355926294,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 17,
+      "samples": 120
+    },
+    {
+      "width": 852,
+      "height": 854,
+      "mode": "pan",
+      "meanFps": 59.994000591358656,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 17,
+      "samples": 120
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "signals",
+      "meanFps": 59.99700015285324,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 16.90000009536743,
+      "samples": 120
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "pan",
+      "meanFps": 59.96402157847499,
+      "medianMs": 16.699999809265137,
+      "p95Ms": 17.100000381469727,
+      "samples": 120
+    }
+  ]
+}

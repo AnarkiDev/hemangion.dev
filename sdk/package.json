@@ -1,0 +1,23 @@
+{
+  "name": "hemangion",
+  "version": "0.1.0",
+  "description": "Blood-powered graph layout, spatial queries and an embeddable workflow editor.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./react": "./bindings/react.js",
+    "./vue": "./bindings/vue.js",
+    "./svelte": "./bindings/HemangionFlow.svelte",
+    "./editor/*": "./editor/*",
+    "./package.json": "./package.json"
+  },
+  "homepage": "https://hemangion.dev/docs/",
+  "peerDependencies": { "react": ">=18", "vue": "^3", "svelte": "^5" },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "vue": { "optional": true },
+    "svelte": { "optional": true }
+  }
+}

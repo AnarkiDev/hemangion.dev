@@ -1,0 +1,70 @@
+#agent {
+  margin-inline: var(--space-4);
+}
+.hg header .gallery-link:last-child {
+  margin-left: 0;
+}
+@media (max-width: 480px) {
+  #agent {
+    margin-inline: var(--space-2);
+    padding-inline: var(--space-1);
+    font: var(--type-compact);
+  }
+}
+#plot iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero {
+  padding-block-end: var(--space-4);
+}
+#engine {
+  padding-block-start: 0;
+}
+#stage {
+  margin-inline: calc(-1 * var(--pad));
+  height: min(88svh, 74vw);
+  cursor: crosshair;
+}
+#stage:active {
+  cursor: grabbing;
+}
+.engineTools .controls {
+  position: static;
+  width: auto;
+}
+#charts:not(.large) {
+  padding-block: var(--space-16) var(--space-8);
+}
+#gallery-title {
+  margin-block-end: var(--space-6);
+}
+.large #gallery-title {
+  display: none;
+}
+#charts:not(.large) #plot {
+  height: clamp(60svh, 60vw, 84svh);
+}
+@media (orientation: portrait), (max-width: 720px) {
+  #charts:not(.large) #plot {
+    height: 72svh;
+  }
+}
+@media (max-width: 720px) {
+  #charts .caption {
+    flex-wrap: wrap;
+  }
+  #ranges {
+    margin-inline-start: auto;
+  }
+}
