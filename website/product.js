@@ -10,8 +10,8 @@ agent.onclick = async () => {
   try {
     await navigator.clipboard.writeText(`Read https://hemangion.dev/docs/ and inspect the app's workflow data and editor.
 In the package that renders the flow, run:
-npm install https://hemangion.dev/hemangion-0.1.0.tgz
-Import { Flow, loadEngine } from 'hemangion'. Preserve existing node and edge IDs, data, custom content, routes and saved layouts. Use flow.update for moves and flow.setGraph for topology edits. Only run flow.layout on acyclic graphs without a saved layout. If embedding the editor, serve the package's editor folder on the same origin. Verify keyboard interaction, links, pan, zoom and persistence.`)
+npm install https://hemangion.dev
+For a pinned dependency, use the versioned package URL from the guide instead. Import { Flow, loadEngine } from 'hemangion'. Preserve existing node and edge IDs, data, custom content, routes and saved layouts. Use flow.update for moves and flow.setGraph for topology edits. Only run flow.layout on acyclic graphs without a saved layout. If embedding the editor, serve the package's editor folder on the same origin. Verify keyboard interaction, links, pan, zoom and persistence.`)
     agent.textContent = 'Copied'
     clearTimeout(restoreAgent)
     restoreAgent = setTimeout(() => (agent.textContent = 'Agent instructions'), 2000)

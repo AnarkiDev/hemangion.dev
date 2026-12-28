@@ -56,8 +56,8 @@ for (const [width, height] of [
     await expect(agent).toHaveCSS('outline-style', 'solid')
     await page.keyboard.press('Enter')
     await expect(agent).toHaveText('Copied')
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-      'npm install https://hemangion.dev/hemangion-0.1.0.tgz',
+    expect((await page.evaluate(() => navigator.clipboard.readText())).split('\n')).toContain(
+      'npm install https://hemangion.dev',
     )
     await page.getByRole('link', { name: 'Docs', exact: true }).click()
     await expect(page).toHaveURL(/\/docs\/$/)
@@ -65,7 +65,7 @@ for (const [width, height] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     await page.screenshot({ path: 'artifacts/docs-' + width + '.png', fullPage: true })
     const snippet = page.locator('.codebox pre')
-    await expect(snippet).toHaveText('npm install https://hemangion.dev/hemangion-0.1.0.tgz')
+    await expect(snippet).toHaveText('npm install https://hemangion.dev')
     await page.getByRole('button', { name: 'Copy', exact: true }).click()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await snippet.textContent())
     const js = page.getByRole('button', { name: 'JavaScript' })

@@ -27,6 +27,11 @@ const types = {
 }
 const server = createServer(async (req, res) => {
   let file = new URL(req.url, 'http://localhost').pathname
+  // Mirror the production Cloudflare redirect in the local release test.
+  if (file === '/' && ['GET', 'HEAD'].includes(req.method) &&
+      (req.headers['user-agent']?.startsWith('npm/') || req.headers['pacote-req-type'] === 'tarball')) {
+    return res.writeHead(302, { location: '/latest.tgz' }).end()
+  }
   const root = file.startsWith('/flow/') ? editor : file.startsWith('/consumer/') ? cwd : 'dist'
   file = file.replace(/^\/(flow\/|consumer\/)?/, '')
   if (file.endsWith('/') || !file) file += 'index.html'
@@ -114,11 +119,15 @@ try {
   await page.locator('.node').first().waitFor()
   await visit(origin + '/docs/')
   const code = page.locator('.codebox pre')
-  assert.equal(await code.textContent(), 'npm install https://hemangion.dev/' + archive)
+  assert.equal(await code.textContent(), 'npm install https://hemangion.dev')
+  assert.equal(await page.locator('#quickstart a').getAttribute('href'), '/' + archive)
   await page.getByRole('button', { name: 'JavaScript' }).click()
   const sample = await code.textContent()
   const embed = await page.locator('#embed pre').last().textContent()
   const release = await readFile('releases/' + archive)
+  const redirect = await fetch(origin, { headers: { 'User-Agent': 'npm/11' }, redirect: 'manual' })
+  assert.equal(redirect.status, 302)
+  assert.equal(new URL(redirect.headers.get('location'), origin).href, origin + '/latest.tgz')
   for (const name of [archive, 'latest.tgz']) {
     const bytes = await fetch(origin + '/' + name)
     assert.ok(bytes.ok)
@@ -129,7 +138,7 @@ try {
     'npm',
     [
       'install',
-      origin + '/' + archive,
+      origin,
       '--ignore-scripts',
       '--no-fund',
       '--no-audit',
@@ -142,6 +151,8 @@ try {
   await writeFile(path.join(cwd, 'example.js'), sample)
   const pkg = JSON.parse(await readFile(path.join(editor, '../package.json'), 'utf8'))
   assert.equal(pkg.name + '-' + pkg.version + '.tgz', archive)
+  const lock = JSON.parse(await readFile(path.join(cwd, 'package-lock.json'), 'utf8'))
+  assert.equal(lock.packages['node_modules/hemangion'].resolved, origin)
   assert.equal((await run(process.execPath, ['example.js'], { cwd })).stdout.trim(), 'ask → search → reply')
   await writeFile(path.join(cwd, 'example.js'), sample + '\n' + embed)
   await writeFile(path.join(cwd, 'index.html'), '<script type="module" src="./app.js"></script>')

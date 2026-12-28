@@ -9,7 +9,7 @@ A local flow editor and a Blood graph library inspired by [xyflow](https://githu
 [Website](https://hemangion.dev/) · [Developer guide](https://hemangion.dev/docs/) · [Flow editor](https://hemangion.dev/editor/)
 
 ```sh
-npm install https://hemangion.dev/hemangion-0.1.0.tgz
+npm install https://hemangion.dev
 ```
 
 ```js
@@ -28,7 +28,9 @@ console.log(flow.order().map(({ node }) => node.id).join(' → '))
 flow.dispose()
 ```
 
-npm downloads the versioned archive directly from hemangion.dev. Import it as `hemangion`. Save the example as `flow.mjs` and run `node flow.mjs` to print `ask → search → reply`.
+Run this command again to update to the latest SDK. No npm account is required. Import it as `hemangion`. Save the example as `flow.mjs` and run `node flow.mjs` to print `ask → search → reply`.
+
+For reproducible installs, use `npm install https://hemangion.dev/hemangion-0.1.0.tgz`. npm records a checksum for URL dependencies. A clean `npm ci` with an older lockfile can fail when the latest archive changes. Pin the versioned URL or rerun the update command and commit the refreshed lockfile.
 
 The [package](https://hemangion.dev/hemangion-0.1.0.tgz) includes an ES module with embedded WebAssembly, TypeScript definitions, the standalone editor and optional React, Svelte and Vue bindings. See the [package guide](sdk/README.md) for embedding instructions.
 
@@ -37,6 +39,8 @@ The [package](https://hemangion.dev/hemangion-0.1.0.tgz) includes an ES module w
 Run `npm run share` to regenerate the 1200 × 630 link preview from the homepage after changing the wordmark or brain.
 
 Render automatically builds the static site on pushes to `main` with `npm run release:site` and publishes `dist`. The build uses the checked-in WebAssembly binary. Recompile it with `npm run build` after changing the engine. Run `npm test` before publishing. For a new SDK release, bump the version in `sdk/package.json`, update the documented URLs and tests, then run `npm run package`. Keep previous archives intact for consumers with lockfiles.
+
+Each deployment copies the release named by `sdk/package.json` to `/latest.tgz`. Cloudflare proxies the apex with its extra cache bypassed. For GET and HEAD requests to `/` with an `npm/` user agent prefix or a `pacote-req-type: tarball` header, a 302 redirect sends npm to `https://hemangion.dev/latest.tgz`. Browsers and preview crawlers receive the homepage. If a custom client strips both headers, use the direct archive URL.
 
 Run `npm run release:site && npm run check-install` to validate the production paths, archive bytes, npm install, Node example and embedded editor in a fresh project. Use `npm run check-install -- --live` after deployment.
 
